@@ -1288,7 +1288,7 @@ if (renderer) {
   const fairyGlow = new THREE.Points(fairyGeo, new THREE.PointsMaterial({ map: glowTex, size: 2.6, color: 0xffd9a0, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
   scene.add(fairyGlow);
 
-  /* ---- the taxi (a white minibus, like the ones on the island) ---- */
+  /* ---- the taxi (a white Tahoe-style SUV) ---- */
   const taxi = new THREE.Group();
   const white = new THREE.MeshStandardMaterial({ color: 0xf6f8fa, emissive: 0x4a525c, metalness: .15, roughness: .4 });
   const glassM = new THREE.MeshStandardMaterial({ color: 0x0f2338, metalness: .6, roughness: .12 });
@@ -1296,21 +1296,28 @@ if (renderer) {
   const goldM = new THREE.MeshStandardMaterial({ color: 0xffc53d, metalness: .3, roughness: .4 });
   const darkM = new THREE.MeshStandardMaterial({ color: 0x14181d, roughness: .8 });
   const add = (geo, mat, x, y, z, rx = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.x = rx; taxi.add(m); return m; };
-  add(new THREE.BoxGeometry(2, .85, 4.9), white, 0, .85, 0);
-  add(new THREE.BoxGeometry(1.94, 1.0, 3.9), white, 0, 1.75, .45);
-  add(new THREE.BoxGeometry(1.94, .5, 1.1), white, 0, 1.28, -1.9);
-  add(new THREE.BoxGeometry(1.84, .85, .06), glassM, 0, 1.8, -1.52, -.5);
-  [-1, 1].forEach(s => add(new THREE.BoxGeometry(.03, .6, 3.3), glassM, s * .98, 1.88, .5));
-  add(new THREE.BoxGeometry(2.03, .16, 4.92), blueM, 0, .72, 0);
-  add(new THREE.BoxGeometry(2.04, .05, 4.94), goldM, 0, .84, 0);
-  add(new THREE.BoxGeometry(2.04, .22, .3), darkM, 0, .5, -2.5);
-  add(new THREE.BoxGeometry(2.04, .22, .3), darkM, 0, .5, 2.5);
+  /* white full-size SUV (Tahoe-style). front = -z */
+  add(new THREE.BoxGeometry(2.04, .72, 5.3), white, 0, .78, 0);                 /* lower body */
+  add(new THREE.BoxGeometry(2.0, .26, 1.45), white, 0, 1.23, -1.93);            /* hood */
+  { const sh = new THREE.Shape(); sh.moveTo(-1.25, 1.1); sh.lineTo(2.62, 1.1); sh.lineTo(2.62, 1.8); sh.lineTo(2.5, 1.97); sh.lineTo(-.25, 1.97); sh.lineTo(-1.25, 1.3); sh.closePath();
+    const cg = new THREE.ExtrudeGeometry(sh, { depth: 1.96, bevelEnabled: false }); cg.translate(0, 0, -.98); cg.rotateY(-Math.PI / 2);
+    add(cg, white, 0, 0, 0); }                                                  /* cabin with raked windshield */
+  add(new THREE.BoxGeometry(1.8, .03, 1.2), glassM, 0, 1.655, -.77, -.59);
+  [-1, 1].forEach(s => { [[-.4, .35], [.45, 1.45], [1.55, 2.4]].forEach(([z0, z1]) => add(new THREE.BoxGeometry(.03, .36, z1 - z0), glassM, s * .99, 1.66, (z0 + z1) / 2)); });
+  add(new THREE.BoxGeometry(1.6, .5, .03), glassM, 0, 1.52, 2.63);               /* rear window */
+  add(new THREE.BoxGeometry(2.06, .16, 5.3), darkM, 0, .5, 0);                   /* black lower cladding */
+  add(new THREE.BoxGeometry(2.08, .28, .3), darkM, 0, .58, -2.6);                /* front bumper */
+  add(new THREE.BoxGeometry(2.08, .28, .3), darkM, 0, .58, 2.6);                 /* rear bumper */
+  add(new THREE.BoxGeometry(1.36, .4, .05), darkM, 0, .98, -2.66);               /* grille */
+  add(new THREE.BoxGeometry(1.36, .05, .06), goldM, 0, 1.2, -2.67);              /* grille accent bar */
+  [-1, 1].forEach(s => { add(new THREE.BoxGeometry(.05, .05, 2.9), darkM, s * .72, 2.0, .7); add(new THREE.BoxGeometry(.12, .16, .2), white, s * 1.07, 1.5, -.85); add(new THREE.BoxGeometry(.04, .14, .17), darkM, s * 1.13, 1.5, -.85); });
   const sideM = new THREE.MeshBasicMaterial({ map: taxiSideTex }), faceM = new THREE.MeshBasicMaterial({ map: taxiTex }), capM = new THREE.MeshBasicMaterial({ color: 0xffc53d });
-  const sign = add(new THREE.BoxGeometry(.95, .46, .4), [sideM, sideM, capM, capM, faceM, faceM], 0, 2.48, .5);
+  const sign = add(new THREE.BoxGeometry(.95, .46, .4), [sideM, sideM, capM, capM, faceM, faceM], 0, 2.21, .75);
   const hl = new THREE.MeshBasicMaterial({ color: 0xfff1c0 }), tl = new THREE.MeshBasicMaterial({ color: 0xff3b30 });
-  [-.7, .7].forEach(x => { add(new THREE.BoxGeometry(.4, .2, .06), hl, x, .92, -2.46); add(new THREE.BoxGeometry(.32, .3, .06), tl, x, 1.0, 2.46); });
-  const wheelG = new THREE.CylinderGeometry(.44, .44, .3, 16); wheelG.rotateZ(Math.PI / 2);
-  const wheels = [[-1.02, -1.55], [1.02, -1.55], [-1.02, 1.6], [1.02, 1.6]].map(([x, z]) => add(wheelG, darkM, x, .44, z));
+  [-.74, .74].forEach(x => { add(new THREE.BoxGeometry(.5, .13, .06), hl, x, 1.1, -2.67); add(new THREE.BoxGeometry(.3, .4, .06), tl, x, 1.4, 2.66); });
+  const wheelG = new THREE.CylinderGeometry(.47, .47, .3, 18); wheelG.rotateZ(Math.PI / 2);
+  const rimG = new THREE.CylinderGeometry(.31, .31, .32, 6); rimG.rotateZ(Math.PI / 2); const rimM = new THREE.MeshStandardMaterial({ color: 0xaeb6bf, metalness: .7, roughness: .3 });
+  const wheels = [[-1.0, -1.6], [1.0, -1.6], [-1.0, 1.65], [1.0, 1.65]].map(([x, z]) => { const w = add(wheelG, darkM, x, .47, z); w.add(new THREE.Mesh(rimG, rimM)); return w; });
   const head = new THREE.SpotLight(0xfff0c8, 90, 70, .5, .6, 1.4); head.position.set(0, 1, -2.3); taxi.add(head);
   const hTarget = new THREE.Object3D(); hTarget.position.set(0, 0, -22); taxi.add(hTarget); head.target = hTarget;
   const gFront = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: .8 })); gFront.scale.set(4.4, 2.4, 1); gFront.position.set(0, 1, -2.7); taxi.add(gFront);
@@ -1321,7 +1328,7 @@ if (renderer) {
     cols.forEach((c, i) => { const bl = new THREE.Mesh(new THREE.SphereGeometry(.3, 12, 10), new THREE.MeshStandardMaterial({ color: c, roughness: .3, metalness: .1 })); bl.scale.y = 1.2; const a = i / cols.length * 6.28; bl.position.set(Math.cos(a) * .55, 4.4 + (i % 3) * .4, .5 + Math.sin(a) * .55); honeyG.add(bl);
       const st = new THREE.Mesh(new THREE.CylinderGeometry(.008, .008, 1.9, 4), lm(0xdddddd)); st.position.set(bl.position.x * .5, 3.4 + (i % 3) * .2, .5 + (bl.position.z - .5) * .5); honeyG.add(st);
       anim.push(time => { bl.position.y = 4.4 + (i % 3) * .4 + Math.sin(time * 1.6 + i) * .08; }); });
-    bx(1.0, .08, .14, 0xffffff, 0, 1.58, -1.9, honeyG); bx(.14, .08, 1.0, 0xffffff, 0, 1.58, -1.9, honeyG);
+    bx(1.0, .08, .14, 0xffffff, 0, 1.42, -1.9, honeyG); bx(.14, .08, 1.0, 0xffffff, 0, 1.42, -1.9, honeyG);
     honeyG.visible = false; taxi.add(honeyG); }
   const body = new THREE.Group(); scene.add(body); body.add(taxi);
 
