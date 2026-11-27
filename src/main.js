@@ -369,18 +369,6 @@ if (renderer) {
   const shadowTex = tex(64, 64, (g, w, h) => { const r = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); r.addColorStop(0, 'rgba(0,0,0,.6)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, w, h); });
   const taxiTex = tex(512, 248, (g, w, h) => { g.fillStyle = '#ffc53d'; g.fillRect(0, 0, w, h); g.fillStyle = '#0a1f33'; g.textAlign = 'center'; g.font = '800 104px Arial'; g.fillText('MARIUS', w / 2, 104); g.fillRect(70, 126, w - 140, 6); g.font = '800 92px Arial'; g.fillText('TAXI', w / 2, 224); });
   const taxiSideTex = tex(128, 128, (g, w, h) => { g.fillStyle = '#ffc53d'; g.fillRect(0, 0, w, h); g.fillStyle = '#0a1f33'; g.textAlign = 'center'; g.font = '800 34px Arial'; g.fillText('MARIUS', w / 2, 52); g.fillRect(14, 62, w - 28, 3); g.fillText('TAXI', w / 2, 100); });
-  const logoTex = tex(512, 264, (g, w, h) => {
-    const rr = (x, y, ww, hh, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + ww, y, x + ww, y + hh, r); g.arcTo(x + ww, y + hh, x, y + hh, r); g.arcTo(x, y + hh, x, y, r); g.arcTo(x, y, x + ww, y, r); g.closePath(); };
-    g.clearRect(0, 0, w, h);
-    const fit = (txt, wt, size, mw, x, y, col) => { let z = size; g.font = wt + ' ' + z + 'px Arial'; const m = g.measureText(txt).width; if (m > mw) { z = Math.floor(z * mw / m); g.font = wt + ' ' + z + 'px Arial'; } g.fillStyle = col; g.fillText(txt, x, y); };
-    g.fillStyle = '#0a1f33'; rr(20, 70, 124, 124, 28); g.fill();
-    g.fillStyle = '#ffc53d'; g.font = '800 92px Arial'; g.textAlign = 'center'; g.fillText('W', 82, 150);
-    g.fillRect(48, 164, 68, 7);
-    g.textAlign = 'left';
-    fit('WHITE LABEL', 800, 60, 340, 160, 118, '#0a1f33');
-    fit('WEBSITE DEVELOPMENT', 700, 34, 340, 162, 158, '#0f7f8f');
-    fit('whitelabelwebsitedevelopment.com', 600, 22, 340, 162, 190, '#5b6b7a');
-  });
 
 
   /* ---- shared helpers for the extra scenes ---- */
@@ -1319,7 +1307,6 @@ if (renderer) {
   add(new THREE.BoxGeometry(2.04, .22, .3), darkM, 0, .5, 2.5);
   const sideM = new THREE.MeshBasicMaterial({ map: taxiSideTex }), faceM = new THREE.MeshBasicMaterial({ map: taxiTex }), capM = new THREE.MeshBasicMaterial({ color: 0xffc53d });
   const sign = add(new THREE.BoxGeometry(.95, .46, .4), [sideM, sideM, capM, capM, faceM, faceM], 0, 2.48, .5);
-  { const d = new THREE.Mesh(new THREE.PlaneGeometry(1.72, .89), new THREE.MeshBasicMaterial({ map: logoTex, transparent: true, color: 0xeef1f4, polygonOffset: true, polygonOffsetFactor: -2 })); d.position.set(0, 1.76, 2.412); taxi.add(d); }
   const hl = new THREE.MeshBasicMaterial({ color: 0xfff1c0 }), tl = new THREE.MeshBasicMaterial({ color: 0xff3b30 });
   [-.7, .7].forEach(x => { add(new THREE.BoxGeometry(.4, .2, .06), hl, x, .92, -2.46); add(new THREE.BoxGeometry(.32, .3, .06), tl, x, 1.0, 2.46); });
   const wheelG = new THREE.CylinderGeometry(.44, .44, .3, 16); wheelG.rotateZ(Math.PI / 2);
@@ -1433,7 +1420,7 @@ if (renderer) {
     raf = requestAnimationFrame(tick);
     const dt = Math.min(.05, (now - last) / 1000); last = now;
     tgtS = targetS();
-    S = reduce ? tgtS : S + (tgtS - S) * (1 - Math.exp(-dt * 4.5));
+    if (reduce) S = tgtS; else { const gap = tgtS - S; let step = gap * (1 - Math.exp(-dt * 2.4)); const cap = dt * 1.9; S += Math.max(-cap, Math.min(cap, step)); }
     update(dt);
     renderer.render(scene, camera);
     if (!degraded && ++frames > 20) { acc += dt; if (frames === 110) { degraded = true; if (acc / 90 > .03 && pr > 1) { pr = 1; renderer.setPixelRatio(1); resize(); } } }
