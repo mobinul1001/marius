@@ -1,0 +1,15 @@
+{
+  "name": "marius-taxi-and-tours",
+  "version": "1.0.0",
+  "description": "Marius Taxi and Tours website: scroll-driven 3D homepage plus static pages (Castries, Saint Lucia).",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:live": "CLEAN=1 node build.mjs"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.187.0"
+  },
+  "private": true
+}

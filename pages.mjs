@@ -1,0 +1,268 @@
+import fs from 'fs';
+import { art } from './art.mjs';
+import { LEAD_CSS, leadHtml, LEAD_JS } from './lead.mjs';
+
+const CLARITY = `<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "xoywsg5ghw");
+</script>
+`;
+const SITE = 'https://mariustaxiandtours.com';
+const BRAND = 'Marius Taxi and Tours';
+const PHONE = '+1 758 461 4616', WA = '17584614616';
+const CLEAN = process.env.CLEAN === '1';   // CLEAN=1 -> links without .html for the live site
+
+const dests = [
+  {
+    slug: 'toraille-waterfall', name: 'Toraille Waterfall', kicker: 'Destination · South-west Saint Lucia',
+    title: 'Toraille Waterfall Taxi & Tour from Castries', desc: 'Private taxi to Toraille Waterfall in Saint Lucia. Your driver takes you there and back, and waits while you walk and cool off in the spray.',
+    lead: 'A waterfall you can walk right up to, with cool spray, a rock pool and a short garden path from the entrance.',
+    facts: [['Where', 'South-west, near the village of Canaries'], ['Good for', 'A cool stop on a south-coast day'], ['Bring', 'Swimwear, a towel, water shoes'], ['Entry', 'Small fee at the gate. Ask your driver']],
+    body: ['Toraille Waterfall drops over a rock face into a shallow pool, and the path from the gate is short and easy. Many visitors stand under the water to cool off after a hot drive.', 'We pick you up at your hotel or resort, drive you across the island, and wait while you walk and swim. The road to the south-west is winding, so a local driver makes the trip more relaxed than a rental car.', 'Toraille combines well with a Pitons viewpoint, Sugar Beach and lunch in Soufrière, so you can see the best of the south in one day.'],
+    steps: ['Pickup at your hotel, resort or the airport', 'Scenic drive south through the hills', 'Time at the waterfall, with your driver waiting', 'Optional stops on the way back: a viewpoint or lunch', 'Drop-off at your door'],
+    near: ['sugar-beach', 'marigot-bay', 'pigeon-island'],
+  },
+  {
+    slug: 'pigeon-island', name: 'Pigeon Island', kicker: 'Destination · North Saint Lucia',
+    title: 'Pigeon Island National Landmark Taxi from Rodney Bay', desc: 'Taxi to Pigeon Island National Landmark in Saint Lucia from Rodney Bay, Gros Islet or Castries. Fort ruins, beaches and a view from the top.',
+    lead: 'A national landmark joined to the mainland by a causeway, with old fort ruins, two beaches and a walk to a wide view.',
+    facts: [['Where', 'North tip, near Gros Islet and Rodney Bay'], ['Good for', 'History, walking and a beach'], ['Bring', 'Sun hat, water, walking shoes'], ['Entry', 'Park fee at the gate. Ask your driver']],
+    body: ['Pigeon Island was once a real island and is now linked to the mainland by a causeway. It has the ruins of an 18th century British fort, shady paths and a short climb that rewards you with a view across the water to Martinique on a clear day.', 'It sits right next to Rodney Bay, so it is an easy ride from most north-coast hotels, and a good first stop on a north island tour.', 'Your driver drops you at the entrance and returns at the time you choose.'],
+    steps: ['Pickup at your Rodney Bay, Gros Islet or Castries hotel', 'Short drive to the park entrance', 'Explore the ruins, the beaches and the viewpoint', 'Pickup at the time you agreed', 'Optional lunch in Rodney Bay on the way'],
+    near: ['marigot-bay', 'sugar-beach', 'toraille-waterfall'],
+  },
+  {
+    slug: 'sugar-beach', name: 'Sugar Beach', kicker: 'Destination · The Pitons, Soufrière',
+    title: 'Sugar Beach & Pitons Taxi Tour in Saint Lucia', desc: 'Private taxi to Sugar Beach in the Pitons area of Saint Lucia, with the twin peaks above you. Pickup from Castries, Rodney Bay and the airports.',
+    lead: 'A beach in the shadow of the two Pitons, where the twin peaks rise straight out of the green hillside.',
+    facts: [['Where', 'Val des Pitons, near Soufrière'], ['Good for', 'Photos, swimming and the Pitons view'], ['Bring', 'Swimwear, sun cream, camera'], ['Access', 'Ask us about access and any fees']],
+    body: ['Sugar Beach sits in the valley between Gros Piton and Petit Piton, the two volcanic peaks that are Saint Lucia’s best known sight. The setting is the reason people come.', 'The drive from the north takes a while and the road bends a lot. Our drivers know the route and the best places to stop for photos on the way.', 'Add Toraille Waterfall or the Sulphur Springs for a full south island day.'],
+    steps: ['Pickup at your hotel or the airport', 'Drive south with photo stops on the way', 'Time at the beach with the Pitons above you', 'Optional lunch in Soufrière', 'Drop-off at your door'],
+    near: ['toraille-waterfall', 'marigot-bay', 'pigeon-island'],
+  },
+  {
+    slug: 'marigot-bay', name: 'Marigot Bay', kicker: 'Destination · West coast',
+    title: 'Marigot Bay Taxi & Day Trip from Castries', desc: 'Taxi to Marigot Bay in Saint Lucia. A sheltered harbour south of Castries with a small ferry, a marina, a beach and waterside restaurants.',
+    lead: 'A calm, sheltered harbour ringed by green hills, with a beach, a marina and waterside places to eat.',
+    facts: [['Where', 'West coast, south of Castries'], ['Good for', 'A relaxed half day and lunch'], ['Bring', 'Swimwear and a camera'], ['Distance', 'A short ride from Castries']],
+    body: ['Marigot Bay is a deep, sheltered inlet with yachts at anchor and steep hills behind. A small ferry crosses the water, and there are cafes and restaurants on both sides.', 'It is close to Castries, so it works for a quick half day, for a cruise ship stop or as a lunch stop on a longer tour.', 'Your driver can wait while you eat and swim, or return at a time you choose.'],
+    steps: ['Pickup at your hotel, the port or the airport', 'Short coastal drive to the bay', 'Lunch, a swim or the ferry across', 'Pickup at the time you choose', 'Drop-off at your door'],
+    near: ['sugar-beach', 'toraille-waterfall', 'pigeon-island'],
+  },
+];
+const byslug = Object.fromEntries(dests.map(d => [d.slug, d]));
+
+const tour = {
+  slug: 'north-island-castries-and-rodney-bay', name: 'North Island: Castries & Rodney Bay',
+  title: 'North Island Tour: Castries & Rodney Bay', desc: 'Private north island tour of Saint Lucia: Castries, the market and cathedral, Morne Fortune, Rodney Bay and Pigeon Island, with a local driver.',
+  lead: 'A relaxed day in the north: the capital, a hilltop view, the beaches of Rodney Bay and Pigeon Island.',
+  stops: [['Castries', 'The capital and its harbour. Walk the market and see the Minor Basilica of the Immaculate Conception.'], ['Morne Fortune', 'The hill above Castries, with old fort buildings and a wide view over the harbour.'], ['Rodney Bay', 'The main resort area, with a long beach, shops and restaurants.'], ['Pigeon Island', 'Fort ruins, two beaches and a short walk to a view.'], ['Gros Islet', 'The fishing town. Come on a Friday evening and the street party is a local tradition.']],
+  facts: [['Starts', 'Your hotel, resort, port or airport'], ['Covers', 'Castries to Gros Islet'], ['Group', 'Private, for your party only'], ['Price', 'Quoted before you ride']],
+  near: ['pigeon-island', 'marigot-bay'],
+};
+
+/* ---------- shared bits ---------- */
+const CSS = `
+:root{--ink:#0a1f33;--ink2:#12304d;--gold:#ffc53d;--teal:#18b7a6;--sand:#fff4df;--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font-family:'Manrope',system-ui,sans-serif;color:var(--ink);background:#fffaf0;line-height:1.65;font-size:1.02rem}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:700;line-height:1.1;letter-spacing:-.01em}
+a{color:inherit}
+.nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:24px;padding:12px var(--pad);background:rgba(10,31,51,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Fraunces',serif;font-weight:700;font-size:1.2rem}
+.brand svg{width:30px;height:30px}
+.links{display:flex;gap:26px;margin-left:auto;font-weight:600;font-size:.95rem}
+.links a{text-decoration:none;opacity:.9}.links a:hover,.links a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:700}
+.btn-gold{background:var(--gold);color:var(--ink)}.btn-gold:hover{filter:brightness(1.06)}
+.btn-line{border:2px solid currentColor;background:none}
+.nav .btn{padding:10px 20px;font-size:.92rem;box-shadow:0 8px 24px rgba(255,197,61,.28)}
+.hero{background:linear-gradient(160deg,#12304d,#0f5b6b 55%,#18b7a6);color:#fff;padding:clamp(56px,9vw,110px) var(--pad) clamp(48px,7vw,84px);position:relative;overflow:hidden}
+.hero .in{max-width:860px;position:relative;z-index:1}
+.crumbs{font-size:.84rem;opacity:.85;margin-bottom:16px}.crumbs a{text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.kick{color:var(--gold);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;margin-bottom:12px}
+.hero h1{font-size:clamp(2.2rem,5.4vw,3.8rem);margin-bottom:16px}
+.hero p.lead{font-size:1.18rem;max-width:640px;opacity:.95;margin-bottom:26px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.rate{margin-top:20px;font-weight:600;font-size:.95rem}.stars{color:var(--gold);letter-spacing:.1em}
+main{padding:0 var(--pad)}
+.wrap{max-width:1000px;margin:0 auto;padding:clamp(36px,6vw,64px) 0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:-34px auto 0;max-width:1000px;position:relative;z-index:2}
+.facts div{background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 10px 30px rgba(10,31,51,.12)}
+.facts b{display:block;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:#0f5b6b;margin-bottom:4px}
+h2{font-size:clamp(1.6rem,3.2vw,2.2rem);margin-bottom:16px}
+.wrap p{margin-bottom:14px;max-width:70ch}
+.steps{list-style:none;counter-reset:s;display:grid;gap:12px;margin:10px 0 6px;padding:0}
+.steps li{counter-increment:s;display:flex;gap:16px;align-items:center;background:#fff;border-radius:14px;padding:14px 18px;box-shadow:0 4px 14px rgba(10,31,51,.07)}
+.steps li:before{content:counter(s);flex:none;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--gold);display:grid;place-items:center;font-family:'Fraunces',serif;font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{display:block;background:#fff;border-radius:18px;overflow:hidden;text-decoration:none;box-shadow:0 6px 20px rgba(10,31,51,.09);transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(10,31,51,.16)}
+.card .ph{display:block;width:100%;height:140px}
+.heroart{position:absolute;right:0;top:0;bottom:0;width:46%;z-index:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%);opacity:.95}.heroart svg{width:100%;height:100%;display:block}
+@media(max-width:860px){.heroart{display:none}}
+.card div{padding:16px 18px 20px}.card small{color:#0f5b6b;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.72rem}
+.card h3{font-size:1.25rem;margin:4px 0 6px}.card p{font-size:.92rem;margin:0;color:#334a5f}
+.stops{display:grid;gap:12px}.stops div{background:#fff;border-left:5px solid var(--gold);border-radius:12px;padding:14px 18px;box-shadow:0 4px 14px rgba(10,31,51,.07)}.stops b{font-family:'Fraunces',serif;font-size:1.1rem}
+.band{background:var(--ink);color:#fff;border-radius:24px;padding:clamp(26px,5vw,44px);text-align:center;margin:10px 0 0}
+.band h2{margin-bottom:8px}.band p{margin:0 auto 20px;opacity:.9}
+.band .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+form.q{display:grid;gap:14px;background:#fff;border-radius:20px;padding:clamp(20px,4vw,32px);box-shadow:0 10px 30px rgba(10,31,51,.1)}
+form.q label{display:grid;gap:6px;font-weight:600;font-size:.9rem}
+form.q input,form.q select,form.q textarea{font:inherit;padding:12px 14px;border:1.5px solid #cfd8df;border-radius:12px;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cbox{display:grid;gap:14px}.cbox a{text-decoration:none}
+.foot{background:var(--ink);color:#fff;padding:36px var(--pad) 28px;margin-top:40px}
+.foot .g{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:26px}
+.foot h3{font-size:1rem;margin-bottom:10px;color:var(--gold)}.foot a{display:block;text-decoration:none;opacity:.85;padding:2px 0}.foot a:hover{opacity:1;text-decoration:underline}
+.foot small{display:block;max-width:1000px;margin:22px auto 0;opacity:.6;font-size:.8rem}
+.fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:20;width:52px;height:52px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.3)}
+.menu-btn{display:none;width:44px;height:44px;border-radius:12px;border:0;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;place-items:center;flex:none}.menu-btn svg{width:22px;height:22px}
+.mnav{position:fixed;left:12px;right:12px;top:66px;z-index:19;display:none;flex-direction:column;gap:2px;padding:10px;border-radius:20px;background:#0a1f33;box-shadow:0 24px 60px rgba(0,0,0,.45)}.mnav.open{display:flex}
+.mnav a{padding:14px;border-radius:12px;font-weight:700;font-size:1.05rem;text-decoration:none;color:#fff}.mnav a:hover{background:rgba(255,255,255,.1)}.mnav .btn{margin-top:6px;justify-content:center;text-align:center;color:var(--ink)}
+@media(max-width:860px){.links{display:none}.menu-btn{display:grid}.nav .btn{margin-left:auto}.nav{gap:12px}.hero .cta .btn{width:100%;justify-content:center}.band .cta .btn{width:100%;justify-content:center}.card .ph{height:120px}.foot a{padding:8px 0}.wrap{padding-top:34px;padding-bottom:34px}}
+@media(max-width:560px){.nav>.btn{display:none}.menu-btn{margin-left:auto}.brand span{white-space:nowrap;font-size:1.05rem}.facts{margin-top:-24px}form.q input,form.q select,form.q textarea{font-size:16px}}.two{grid-template-columns:1fr}.foot .g{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+`;
+
+const logo = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 24 12 7l5 9 3-5 9 13z" fill="#ffc53d"/><path d="M12 7l5 9-4 8H3z" fill="#fff" opacity=".9"/></svg>';
+const waIcon = '<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.4-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>';
+const wa = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+function layout({ path, depth, title, desc, h1, kicker, lead, crumbs, factsHtml = '', bodyHtml, schema = [], cta, current, heroArt = 'tours' }) {
+  const root = '../'.repeat(depth);
+  const L = p => { const href = root + (p === '' ? 'index.html' : p + '.html'); return CLEAN ? (p === '' ? root || './' : root + p) : href; };
+  const url = SITE + (path ? '/' + path : '/');
+  const crumbHtml = crumbs.map((c, i) => i < crumbs.length - 1 ? `<a href="${c[1]}">${esc(c[0])}</a>` : esc(c[0])).join(' / ');
+  const bc = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c[0], item: i === 0 ? SITE + '/' : (i === crumbs.length - 1 ? url : SITE + '/tours') })).map(x => { if (!x.item) delete x.item; return x; }) };
+  const nav = [['tours', 'Tours'], ['about', 'About'], ['contact', 'Contact']].map(([p, n]) => `<a href="${L(p)}"${current === p ? ' aria-current="page"' : ''}>${n}</a>`).join('');
+  const home = L('') + '#';
+  return `<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${esc(title)} | ${BRAND}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${url}">
+<meta property="og:type" content="website"><meta property="og:title" content="${esc(title)} | ${BRAND}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:site_name" content="${BRAND}"><meta property="og:locale" content="en_US">
+<meta name="theme-color" content="#0a1f33">
+<script type="application/ld+json">${JSON.stringify([bc, ...schema])}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+${CLARITY}<style>${CSS}${LEAD_CSS}</style></head><body>
+<header class="nav"><a class="brand" href="${L('')}" aria-label="${BRAND} home">${logo}<span>${BRAND}</span></a><nav class="links" aria-label="Primary"><a href="${home}services">Services</a>${nav}</nav><a class="btn btn-gold" href="${home}book">Book a ride</a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></header>
+<nav class="mnav" id="mnav" aria-label="Menu"><a href="${home}services">Services</a>${nav}<a class="btn btn-gold" href="${home}book">Book a ride</a></nav>
+<section class="hero"><div class="heroart">${art(heroArt)}</div><div class="in"><p class="crumbs">${crumbHtml}</p><p class="kick">${esc(kicker)}</p><h1>${h1}</h1><p class="lead">${esc(lead)}</p><div class="cta">${cta}</div><p class="rate"><span class="stars" aria-hidden="true">★★★★★</span> <b>5.0</b> · 62 Google reviews</p></div></section>
+${factsHtml}
+<main>${bodyHtml}</main>
+${leadHtml(path || 'home')}
+<footer class="foot"><div class="g"><div><h3>${BRAND}</h3><p style="opacity:.85">Taxi service in Castries, Saint Lucia. Airport transfers, island tours and day trips with a local driver.</p><p style="margin-top:10px"><a href="tel:+${WA}">${PHONE}</a></p></div>
+<div><h3>Explore</h3><a href="${L('')}">Home</a><a href="${L('about')}">About</a><a href="${L('tours')}">Tours</a><a href="${L('tours/' + tour.slug)}">North island tour</a><a href="${L('contact')}">Contact</a></div>
+<div><h3>Destinations</h3>${dests.map(d => `<a href="${L('destinations/' + d.slug)}">${esc(d.name)}</a>`).join('')}</div></div>
+<small>© ${new Date().getFullYear()} ${BRAND} · Castries, Saint Lucia · Website by <a href="https://whitelabelwebsitedevelopment.com/" target="_blank" rel="noopener" style="display:inline;text-decoration:underline">White Label Website Development</a></small></footer>
+<a class="fab" href="${wa('Hi, I would like a quote for a ride in Saint Lucia.')}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${waIcon}</a>
+<script>${LEAD_JS}</script>
+<script>(function(){var b=document.querySelector('.menu-btn'),n=document.getElementById('mnav');if(!b||!n)return;function s(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')}b.addEventListener('click',function(){s(!n.classList.contains('open'))});n.addEventListener('click',function(e){if(e.target.closest('a'))s(false)});addEventListener('keydown',function(e){if(e.key==='Escape')s(false)});addEventListener('scroll',function(){if(n.classList.contains('open'))s(false)},{passive:true})})();</script>
+</body></html>`;
+}
+
+const destCard = (d, L) => `<a class="card" href="${L('destinations/' + d.slug)}">${art(d.slug, 'ph')}<div><small>${esc(d.kicker.split(' · ')[1])}</small><h3>${esc(d.name)}</h3><p>${esc(d.lead)}</p></div></a>`;
+const bandHtml = (t, wait) => `<div class="band"><h2>${t}</h2><p>Message us with your date, number of people and where you are staying. We reply with a clear price before you ride.</p><div class="cta"><a class="btn btn-gold" href="${wa(wait)}" target="_blank" rel="noopener">Ask on WhatsApp</a><a class="btn btn-line" href="tel:+${WA}">Call ${PHONE}</a></div></div>`;
+const factsOf = f => `<div class="facts">${f.map(([a, b]) => `<div><b>${esc(a)}</b>${esc(b)}</div>`).join('')}</div>`;
+
+const out = {};
+const mkL = depth => p => { const root = '../'.repeat(depth); return CLEAN ? (p === '' ? root || './' : root + p) : root + (p === '' ? 'index.html' : p + '.html'); };
+const ctaFor = msg => `<a class="btn btn-gold" href="${wa(msg)}" target="_blank" rel="noopener">Get a quote on WhatsApp</a><a class="btn btn-line" href="tel:+${WA}">Call ${PHONE}</a>`;
+
+/* destinations */
+for (const d of dests) {
+  const L = mkL(1), msg = `Hi, I would like a taxi to ${d.name}.`;
+  out[`destinations/${d.slug}.html`] = layout({
+    path: `destinations/${d.slug}`, depth: 1, title: d.title, desc: d.desc, h1: esc(d.name), kicker: d.kicker, lead: d.lead,
+    crumbs: [['Home', L('')], ['Tours', L('tours')], [d.name, '']], factsHtml: factsOf(d.facts), cta: ctaFor(msg), current: 'tours', heroArt: d.slug,
+    schema: [{ '@context': 'https://schema.org', '@type': 'TouristAttraction', name: d.name, description: d.desc, url: SITE + '/destinations/' + d.slug, address: { '@type': 'PostalAddress', addressCountry: 'LC' }, touristType: 'Visitors to Saint Lucia' }],
+    bodyHtml: `<div class="wrap"><h2>About ${esc(d.name)}</h2>${d.body.map(p => `<p>${esc(p)}</p>`).join('')}</div>
+<div class="wrap" style="padding-top:0"><h2>How the trip works</h2><ol class="steps">${d.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>
+<div class="wrap" style="padding-top:0"><h2>Combine it with</h2><div class="cards">${d.near.map(s => destCard(byslug[s], L)).join('')}<a class="card" href="${L('tours/' + tour.slug)}">${art('tour', 'ph')}<div><small>Tour</small><h3>${esc(tour.name)}</h3><p>${esc(tour.lead)}</p></div></a></div></div>
+<div class="wrap" style="padding-top:0">${bandHtml('Visit ' + esc(d.name) + ' with a local driver', msg)}</div>`,
+  });
+}
+
+/* the tour */
+{
+  const L = mkL(1), msg = 'Hi, I would like a quote for the North Island tour (Castries and Rodney Bay).';
+  out[`tours/${tour.slug}.html`] = layout({
+    path: `tours/${tour.slug}`, depth: 1, title: tour.title, desc: tour.desc, h1: esc(tour.name), kicker: 'Tour · Private day', lead: tour.lead,
+    crumbs: [['Home', L('')], ['Tours', L('tours')], [tour.name, '']], factsHtml: factsOf(tour.facts), cta: ctaFor(msg), current: 'tours', heroArt: 'tour',
+    schema: [{ '@context': 'https://schema.org', '@type': 'TouristTrip', name: tour.name, description: tour.desc, url: SITE + '/tours/' + tour.slug, touristType: 'Visitors to Saint Lucia', provider: { '@type': 'TaxiService', name: BRAND, telephone: PHONE, url: SITE + '/' }, itinerary: { '@type': 'ItemList', itemListElement: tour.stops.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s[0] })) } }],
+    bodyHtml: `<div class="wrap"><h2>The route</h2><p>A flexible route from the capital up the coast. We can drop a stop or add one, and you set the pace.</p><div class="stops">${tour.stops.map(s => `<div><b>${esc(s[0])}</b><br>${esc(s[1])}</div>`).join('')}</div></div>
+<div class="wrap" style="padding-top:0"><h2>Good to know</h2><p>The tour is private, so it is only your group. Pickup can be at your hotel, a cruise ship port or either airport. The final price depends on pickup point, stops and waiting time, and we confirm it before you ride.</p></div>
+<div class="wrap" style="padding-top:0"><h2>Stops with their own page</h2><div class="cards">${tour.near.map(s => destCard(byslug[s], L)).join('')}</div></div>
+<div class="wrap" style="padding-top:0">${bandHtml('Book the north island tour', msg)}</div>`,
+  });
+}
+
+/* tours list */
+{
+  const L = mkL(0), msg = 'Hi, I would like to plan a tour in Saint Lucia.';
+  out['tours.html'] = layout({
+    path: 'tours', depth: 0, title: 'Saint Lucia Tours & Day Trips with a Local Driver', desc: 'Private tours and day trips in Saint Lucia: the north island, Pigeon Island, Toraille Waterfall, Sugar Beach and Marigot Bay. Pickup from Castries, Rodney Bay and the airports.',
+    h1: 'Tours and day trips', kicker: 'Private · Local driver', lead: 'Pick a tour or a single stop, or tell us what you want to see and we will plan the day.',
+    crumbs: [['Home', L('')], ['Tours', '']], cta: ctaFor(msg), current: 'tours', heroArt: 'tours',
+    schema: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Tours', url: SITE + '/tours' }],
+    bodyHtml: `<div class="wrap"><h2>Tour</h2><div class="cards"><a class="card" href="${L('tours/' + tour.slug)}">${art('tour', 'ph')}<div><small>Full day · North</small><h3>${esc(tour.name)}</h3><p>${esc(tour.lead)}</p></div></a></div></div>
+<div class="wrap" style="padding-top:0"><h2>Destinations</h2><div class="cards">${dests.map(d => destCard(d, L)).join('')}</div></div>
+<div class="wrap" style="padding-top:0"><h2>Something else?</h2><p>We also do airport transfers, hotel and restaurant rides, and custom days. Tell us what you want to see.</p>${bandHtml('Plan your own day', msg)}</div>`,
+  });
+}
+
+/* about */
+{
+  const L = mkL(0);
+  out['about.html'] = layout({
+    path: 'about', depth: 0, title: 'About Marius Taxi and Tours, Castries Saint Lucia', desc: 'Marius Taxi and Tours is a taxi service in Castries, Saint Lucia, rated 5.0 from 62 Google reviews. Airport transfers, island tours and day trips.',
+    h1: 'About ' + BRAND, kicker: 'Castries, Saint Lucia', lead: 'A local taxi service for airport pickups, island tours and day trips, with guests rating it 5.0 on Google.',
+    crumbs: [['Home', L('')], ['About', '']], cta: ctaFor('Hi, I have a question about your taxi service.'), current: 'about', heroArt: 'transfers',
+    schema: [{ '@context': 'https://schema.org', '@type': 'AboutPage', name: 'About ' + BRAND, url: SITE + '/about' }],
+    bodyHtml: `<div class="wrap"><h2>Who we are</h2><p>${BRAND} is a taxi service based in Castries, the capital of Saint Lucia. We take visitors and locals from the airports to their hotels, around the island on tours, and to the places they want to see.</p><p>Our guests rate us 5.0 stars from 62 reviews on Google.</p><!-- TODO: add Marius's own story, years driving, languages spoken, and a photo of him and the vehicle. -->
+<h2 style="margin-top:28px">What we do</h2><div class="cards">
+<a class="card" href="${L('')}">${art('transfers', 'ph')}<div><small>Transfers</small><h3>Airport & hotel rides</h3><p>Pickup at Hewanorra (UVF) or George F. L. Charles (SLU) with a name sign.</p></div></a>
+<a class="card" href="${L('tours')}">${art('tours', 'ph')}<div><small>Tours</small><h3>Island tours</h3><p>The north, the Pitons and the south, at your pace.</p></div></a>
+<a class="card" href="${L('contact')}">${art('daytrips', 'ph')}<div><small>Custom</small><h3>Day trips</h3><p>Waterfalls, beaches and lunch stops planned with you.</p></div></a></div></div>
+<div class="wrap" style="padding-top:0">${bandHtml('Talk to us', 'Hi, I have a question about your taxi service.')}</div>`,
+  });
+}
+
+/* contact */
+{
+  const L = mkL(0);
+  out['contact.html'] = layout({
+    path: 'contact', depth: 0, title: 'Contact Marius Taxi and Tours | Book a Taxi in Saint Lucia', desc: 'Call +1 758 461 4616 or message us on WhatsApp to book a taxi, airport transfer or tour in Saint Lucia. Based in Castries.',
+    h1: 'Book a ride or ask a question', kicker: 'Contact', lead: 'Message us on WhatsApp or call. Tell us the date, where you are and where you want to go.',
+    crumbs: [['Home', L('')], ['Contact', '']], cta: ctaFor('Hi, I would like to book a ride in Saint Lucia.'), current: 'contact', heroArt: 'daytrips',
+    schema: [{ '@context': 'https://schema.org', '@type': 'ContactPage', name: 'Contact ' + BRAND, url: SITE + '/contact' }, { '@context': 'https://schema.org', '@type': 'TaxiService', name: BRAND, url: SITE + '/', telephone: PHONE, address: { '@type': 'PostalAddress', addressLocality: 'Castries', addressCountry: 'LC' }, areaServed: { '@type': 'Country', name: 'Saint Lucia' } }],
+    bodyHtml: `<div class="wrap"><div class="two"><div class="cbox"><h2>Reach us</h2><p><b>Phone and WhatsApp</b><br><a href="tel:+${WA}">${PHONE}</a></p><p><b>Based in</b><br>Castries, Saint Lucia</p><p><a class="btn btn-gold" href="${wa('Hi, I would like to book a ride in Saint Lucia.')}" target="_blank" rel="noopener">Open WhatsApp</a></p><p><a href="https://www.google.com/maps/search/?api=1&query=Marius+Taxi+and+Tours+Castries+Saint+Lucia" target="_blank" rel="noopener">See us on Google Maps</a></p></div>
+<form class="q" id="q"><h2 style="font-size:1.4rem">Quick request</h2><label>Your name<input name="n" autocomplete="name"></label><label>Service<select name="s"><option>Airport transfer</option><option>Hotel / resort ride</option><option>North island tour</option><option>Toraille Waterfall</option><option>Pigeon Island</option><option>Sugar Beach &amp; Pitons</option><option>Marigot Bay</option><option>Something else</option></select></label><div class="two"><label>Date<input type="date" name="d"></label><label>People<input type="number" min="1" max="12" value="2" name="p"></label></div><label>Pickup place or flight number<input name="f"></label><button class="btn btn-gold" type="submit">Send on WhatsApp</button></form></div></div>
+<script>document.getElementById('q').addEventListener('submit',function(e){e.preventDefault();var f=new FormData(this),t='Hi, I would like a quote.\\nName: '+(f.get('n')||'-')+'\\nService: '+f.get('s')+'\\nDate: '+(f.get('d')||'-')+'\\nPeople: '+f.get('p')+'\\nPickup / flight: '+(f.get('f')||'-');window.open('https://wa.me/${WA}?text='+encodeURIComponent(t),'_blank','noopener')});</script>`,
+  });
+}
+
+/* 404 */
+{
+  const L = mkL(0);
+  out['404.html'] = layout({
+    path: '404', depth: 0, title: 'Page not found', desc: 'This page could not be found.', h1: 'Page not found', kicker: 'Error 404', lead: 'That page does not exist or has moved. Try one of the links below, or message us on WhatsApp.',
+    crumbs: [['Home', L('')], ['Not found', '']], cta: ctaFor('Hi, I would like to book a ride in Saint Lucia.'), current: '', heroArt: 'tours',
+    bodyHtml: `<div class="wrap"><div class="cards"><a class="card" href="${L('tours')}">${art('tours', 'ph')}<div><small>Tours</small><h3>See our tours</h3><p>Day trips and private tours across Saint Lucia.</p></div></a><a class="card" href="${L('contact')}">${art('daytrips', 'ph')}<div><small>Contact</small><h3>Talk to us</h3><p>Call or message us on WhatsApp.</p></div></a></div></div>`,
+  }).replace('<meta charset="UTF-8">', '<meta charset="UTF-8"><base href="/"><meta name="robots" content="noindex">').replace(/<link rel="canonical"[^>]*>/, '');
+}
+
+/* sitemap + robots */
+const paths = ['', 'about', 'contact', 'tours', 'tours/' + tour.slug, ...dests.map(d => 'destinations/' + d.slug)];
+out['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map(p => `  <url><loc>${SITE}/${p}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>`).join('\n')}\n</urlset>\n`;
+out['robots.txt'] = `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`;
+
+for (const [f, c] of Object.entries(out)) { fs.mkdirSync('dist/' + f.split('/').slice(0, -1).join('/'), { recursive: true }); fs.writeFileSync('dist/' + f, c); }
+console.log('pages:', Object.keys(out).join(', '));
