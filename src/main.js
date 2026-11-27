@@ -1344,6 +1344,7 @@ if (renderer) {
 
   /* ---- frame update ---- */
   const camPos = new THREE.Vector3(), camTgt = new THREE.Vector3();
+  let prevSv = 0, flip = 0, flipT = 0;
   let mx = 0, my = 0, smx = 0, smy = 0, time = 0, wheelRot = 0, lastT = 0, speedS = 0, prevSpeed = 0, brake = 0;
   const tF = { px: 0, pz: 0, tx: 0, tz: 0, rx: 0, rz: 0 };
 
@@ -1352,9 +1353,10 @@ if (renderer) {
     const k = sample(S);
     /* taxi */
     frameU(k.t, tF);
-    const lane = -1.9;
+    if (dt > 0) { const v = (S - prevSv) / dt; prevSv = S; if (v < -.12) flipT = 1; else if (v > .12) flipT = 0; flip += (flipT - flip) * (1 - Math.exp(-dt * 3)); }
+    const lane = -1.9 + 3.8 * flip;       /* scrolling back: the taxi U-turns into the other lane and drives home */
     body.position.set(tF.px + tF.rx * lane, 0, tF.pz + tF.rz * lane);
-    body.rotation.y = Math.atan2(-tF.tx, -tF.tz);
+    body.rotation.y = Math.atan2(-tF.tx, -tF.tz) + Math.PI * flip;
     const dist = Math.abs(k.t - lastT) * PATH_LEN; lastT = k.t;
     const spd = dt > 0 ? dist / dt : 0; speedS += (spd - speedS) * .2;
     wheelRot += dist / .44; wheels.forEach(w => (w.rotation.x = -wheelRot));
@@ -1427,7 +1429,7 @@ if (renderer) {
     raf = requestAnimationFrame(tick);
     const dt = Math.min(.05, (now - last) / 1000); last = now;
     tgtS = targetS();
-    if (reduce) S = tgtS; else { const gap = tgtS - S; let step = gap * (1 - Math.exp(-dt * 2.4)); const cap = dt * 1.9; S += Math.max(-cap, Math.min(cap, step)); }
+    if (reduce) S = tgtS; else { const gap = tgtS - S; let step = gap * (1 - Math.exp(-dt * 2.4)); const cap = dt * (1.9 + Math.max(0, Math.abs(gap) - 3) * .8); S += Math.max(-cap, Math.min(cap, step)); }
     update(dt);
     renderer.render(scene, camera);
     if (!degraded && ++frames > 20) { acc += dt; if (frames === 110) { degraded = true; if (acc / 90 > .03 && pr > 1) { pr = 1; renderer.setPixelRatio(1); resize(); } } }
@@ -1442,7 +1444,7 @@ if (renderer) {
   if (!reduce) addEventListener('pointermove', e => { mx = (e.clientX / innerWidth - .5) * 2; my = (.5 - e.clientY / innerHeight) * 2; }, { passive: true });
   else addEventListener('scroll', renderOnce, { passive: true });
 
-  resize(); S = tgtS = targetS();
+  resize(); S = tgtS = targetS(); prevSv = S;
   anim.forEach(f => f(1.7, 0));
   update(0); update(0); renderer.render(scene, camera);
   canvas.classList.add('ready');
@@ -1509,11 +1511,6 @@ $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
   t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
 }));
 
-{ const b = document.getElementById('snd');
-  if (b) b.addEventListener('click', () => {
-    if (!audio.on) { if (!startAudio()) return; audio.on = true; } else { audio.on = false; audio.ctx.suspend(); }
-    b.setAttribute('aria-pressed', audio.on); b.setAttribute('aria-label', audio.on ? 'Turn ambient sound off' : 'Turn ambient sound on');
-  }); }
 
 
 /* mobile menu */
