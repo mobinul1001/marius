@@ -146,7 +146,10 @@ const MODERN = `
 body{color:var(--txt);background:radial-gradient(1100px 560px at 88% -8%,rgba(255,157,107,.20),transparent 62%),radial-gradient(900px 520px at -8% 34%,rgba(24,183,166,.16),transparent 62%),#07182a;background-attachment:fixed}
 h1,h2,h3{color:#fff}
 .wrap p,.wrap li{color:var(--mut)}.wrap p b,.wrap p a{color:#fff}
-.hero{background:linear-gradient(180deg,rgba(7,24,42,0) 55%,#07182a 100%),linear-gradient(158deg,#2a3b73 0%,#c9627a 48%,#ff9d6b 82%,#ffc53d 130%);padding-bottom:clamp(64px,9vw,110px)}
+.hero{background:linear-gradient(180deg,rgba(7,24,42,0) 55%,#07182a 100%),linear-gradient(158deg,#2a3b73 0%,#c9627a 48%,#ff9d6b 82%,#ffc53d 130%);padding:clamp(34px,5vw,64px) var(--pad) clamp(40px,5vw,64px)}
+.wrap{padding:clamp(22px,3.5vw,40px) 0}.wrap.tight{padding:clamp(20px,3vw,32px) 0 0}
+.hero .cta:empty{display:none}
+.hero.compact{padding:22px var(--pad) 26px}.hero.compact h1{font-size:clamp(1.8rem,4vw,2.7rem);margin-bottom:8px}.hero.compact p.lead{font-size:1rem;margin-bottom:0;max-width:620px}.hero.compact .crumbs{margin-bottom:6px}.hero.compact .kick{margin-bottom:4px}.hero.compact .rate{display:none}.hero.compact .heroart{opacity:.55}
 .hero:before{content:'';position:absolute;width:560px;height:560px;right:-140px;top:-190px;border-radius:50%;background:radial-gradient(circle,rgba(255,226,140,.65),rgba(255,197,61,0) 66%);animation:glow 9s ease-in-out infinite alternate}
 @keyframes glow{from{transform:translate(0,0) scale(1);opacity:.8}to{transform:translate(-30px,24px) scale(1.12);opacity:1}}
 .hero h1{font-size:clamp(2.3rem,6vw,4.3rem);text-shadow:0 4px 30px rgba(7,24,42,.35)}
@@ -165,15 +168,17 @@ form.q input,form.q select,form.q textarea{background:rgba(255,255,255,.07);bord
 .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
 .sechead{margin:0 0 6px}.sechead small{display:block;color:var(--gold);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.74rem;margin-bottom:8px}
 .trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0 0 26px;padding:0;list-style:none}.trust li{display:flex;align-items:center;gap:8px;font-weight:600;font-size:.92rem;color:var(--txt)}.trust li:before{content:'✓';display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--gold);color:var(--ink);font-size:.78rem;font-weight:800}
-.offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:20px;margin-top:6px}
-.offer{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:18px;border-radius:20px;padding:26px 24px 22px;transition:transform .25s,border-color .25s}
+.offers{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.offer{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:12px;border-radius:18px;padding:20px 18px 16px;transition:transform .25s,border-color .25s}
 .offer:hover{transform:translateY(-4px);border-color:rgba(255,197,61,.6)}
 .offer.hot{border-color:rgba(255,197,61,.5);background:linear-gradient(160deg,rgba(255,197,61,.14),rgba(16,40,64,.7))}
-.offer h3{font-size:1.28rem;margin:0 0 8px}.offer p{font-size:.95rem;margin:0;color:var(--mut)}
+.offer h3{font-size:1.12rem;margin:0 0 6px}.offer p{font-size:.88rem;margin:0;color:var(--mut)}
 .offer .tag{position:absolute;top:-11px;left:20px;background:var(--gold);color:var(--ink);font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:999px;box-shadow:0 6px 16px rgba(255,197,61,.35)}
 .offer .btn{width:100%;justify-content:center}.offer .via{display:block;margin-top:8px;text-align:center;font-size:.76rem;color:var(--mut)}
 .disc{font-size:.82rem;color:var(--mut);border-left:3px solid var(--gold);padding:4px 0 4px 14px;margin-top:26px;max-width:70ch}
 .pill{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 6px}.pill a{padding:9px 16px;border-radius:999px;background:var(--glass);border:1px solid var(--line);font-weight:700;font-size:.9rem;text-decoration:none;color:#fff}.pill a:hover,.pill a[aria-current]{border-color:var(--gold);color:var(--gold)}
+@media(max-width:1000px){.links{display:none}.menu-btn{display:grid}.nav .btn{margin-left:auto}.nav{gap:12px}}
+.links{gap:22px;font-size:.92rem}
 @media(max-width:860px){.hero:before{width:380px;height:380px;right:-120px;top:-140px}.offers{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.hero:before{animation:none}.rv{opacity:1;transform:none}}
 `;
@@ -183,13 +188,13 @@ const waIcon = '<svg viewBox="0 0 24 24" width="26" height="26" fill="currentCol
 const wa = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-function layout({ path, depth, title, desc, h1, kicker, lead, crumbs, factsHtml = '', bodyHtml, schema = [], cta, current, heroArt = 'tours' }) {
+function layout({ path, depth, title, desc, h1, kicker, lead, crumbs, factsHtml = '', bodyHtml, schema = [], cta, current, heroArt = 'tours', compact = false }) {
   const root = '../'.repeat(depth);
   const L = p => { const href = root + (p === '' ? 'index.html' : p + '.html'); return CLEAN ? (p === '' ? root || './' : root + p) : href; };
   const url = SITE + (path ? '/' + path : '/');
   const crumbHtml = crumbs.map((c, i) => i < crumbs.length - 1 ? `<a href="${c[1]}">${esc(c[0])}</a>` : esc(c[0])).join(' / ');
   const bc = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c[0], item: i === 0 ? SITE + '/' : (i === crumbs.length - 1 ? url : SITE + '/tours') })).map(x => { if (!x.item) delete x.item; return x; }) };
-  const nav = [['tours', 'Tours'], ['about', 'About'], ['contact', 'Contact']].map(([p, n]) => `<a href="${L(p)}"${current === p ? ' aria-current="page"' : ''}>${n}</a>`).join('');
+  const nav = [['airport-transfers', 'Airport transfers'], ['island-tours', 'Island tours'], ['boat-and-snorkel', 'Boat & snorkel'], ['tours', 'Tours'], ['about', 'About'], ['contact', 'Contact']].map(([p, n]) => `<a href="${L(p)}"${current === p ? ' aria-current="page"' : ''}>${n.replace('&', '&amp;')}</a>`).join('');
   const home = L('') + '#';
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -202,13 +207,13 @@ function layout({ path, depth, title, desc, h1, kicker, lead, crumbs, factsHtml 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 ${STAY22}${CLARITY}<style>${CSS}${MODERN}${LEAD_CSS}</style></head><body>
-<header class="nav"><a class="brand" href="${L('')}" aria-label="${BRAND} home">${logo}<span>${BRAND}</span></a><nav class="links" aria-label="Primary"><a href="${home}services">Services</a>${nav}</nav><a class="btn btn-gold" href="${home}book">Book a ride</a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></header>
-<nav class="mnav" id="mnav" aria-label="Menu"><a href="${home}services">Services</a>${nav}<a class="btn btn-gold" href="${home}book">Book a ride</a></nav>
-<section class="hero"><div class="heroart">${art(heroArt)}</div><div class="in"><p class="crumbs">${crumbHtml}</p><p class="kick">${esc(kicker)}</p><h1>${h1}</h1><p class="lead">${esc(lead)}</p><div class="cta">${cta}</div><p class="rate"><span class="stars" aria-hidden="true">★★★★★</span> <b>5.0</b> · 62 Google reviews</p></div></section>
+<header class="nav"><a class="brand" href="${L('')}" aria-label="${BRAND} home">${logo}<span>${BRAND}</span></a><nav class="links" aria-label="Primary">${nav}</nav><a class="btn btn-gold" href="${home}book">Book a ride</a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></header>
+<nav class="mnav" id="mnav" aria-label="Menu">${nav}<a class="btn btn-gold" href="${home}book">Book a ride</a></nav>
+<section class="hero${compact ? ' compact' : ''}"><div class="heroart">${art(heroArt)}</div><div class="in"><p class="crumbs">${crumbHtml}</p><p class="kick">${esc(kicker)}</p><h1>${h1}</h1><p class="lead">${esc(lead)}</p><div class="cta">${cta}</div><p class="rate"><span class="stars" aria-hidden="true">★★★★★</span> <b>5.0</b> · 62 Google reviews</p></div></section>
 ${factsHtml}
-<main>${bodyHtml}</main>
+<main>${bodyHtml.replace(/<div class="wrap[^"]*"(?: style="[^"]*")?>\s*<\/div>/g, '')}</main>
 ${leadHtml(path || 'home')}
-<footer class="foot"><div class="g"><div><h3>${BRAND}</h3><p style="opacity:.85">Taxi service in Castries, Saint Lucia. Airport transfers, island tours and day trips with a local driver.</p><p style="margin-top:10px"><a href="tel:+${WA}">${PHONE}</a></p></div>
+<footer class="foot"><div class="g"><div><h3>${BRAND}</h3><p style="opacity:.85">Taxi service in Castries, Saint Lucia. Airport transfers, island tours and day trips with a local driver.</p></div>
 <div><h3>Explore</h3><a href="${L('')}">Home</a><a href="${L('about')}">About</a><a href="${L('tours')}">Tours</a><a href="${L('tours/' + tour.slug)}">North island tour</a><a href="${L('airport-transfers')}">Airport transfers</a><a href="${L('island-tours')}">Island tours</a><a href="${L('boat-and-snorkel')}">Boat and snorkel</a><a href="${L('contact')}">Contact</a></div>
 <div><h3>Destinations</h3>${dests.map(d => `<a href="${L('destinations/' + d.slug)}">${esc(d.name)}</a>`).join('')}</div></div>
 <small>© ${new Date().getFullYear()} ${BRAND} · Castries, Saint Lucia · Website by <a href="https://whitelabelwebsitedevelopment.com/" target="_blank" rel="noopener" style="display:inline;text-decoration:underline">White Label Website Development</a></small></footer>
@@ -220,12 +225,12 @@ ${leadHtml(path || 'home')}
 }
 
 const destCard = (d, L) => `<a class="card" href="${L('destinations/' + d.slug)}">${art(d.slug, 'ph')}<div><small>${esc(d.kicker.split(' · ')[1])}</small><h3>${esc(d.name)}</h3><p>${esc(d.lead)}</p></div></a>`;
-const bandHtml = (t, wait) => `<div class="band"><h2>${t}</h2><p>Message us with your date, number of people and where you are staying. We reply with a clear price before you ride.</p><div class="cta"><a class="btn btn-gold" href="${wa(wait)}" target="_blank" rel="noopener">Ask on WhatsApp</a><a class="btn btn-line" href="tel:+${WA}">Call ${PHONE}</a></div></div>`;
+const bandHtml = () => '';
 const factsOf = f => `<div class="facts">${f.map(([a, b]) => `<div><b>${esc(a)}</b>${esc(b)}</div>`).join('')}</div>`;
 
 const out = {};
 const mkL = depth => p => { const root = '../'.repeat(depth); return CLEAN ? (p === '' ? root || './' : root + p) : root + (p === '' ? 'index.html' : p + '.html'); };
-const ctaFor = msg => `<a class="btn btn-gold" href="${wa(msg)}" target="_blank" rel="noopener">Get a quote on WhatsApp</a><a class="btn btn-line" href="tel:+${WA}">Call ${PHONE}</a>`;
+const ctaFor = () => '';   // no repeated WhatsApp/call buttons: the floating WhatsApp button is enough
 
 /* destinations */
 for (const d of dests) {
@@ -296,33 +301,28 @@ const offer = (k, cta = 'Check price and availability') => { const l = byKey[k];
 const DISC = '<p class="disc">Affiliate disclosure: these tours and transfers are sold by our booking partner GetYourGuide. If you book through the buttons on this page we may earn a small commission, and it does not cost you anything extra. Prices, times and cancellation terms are set by the partner, so check them on their page before you pay.</p>';
 const trust = '<ul class="trust"><li>Rated 5.0 on Google</li><li>Check price and availability in one click</li><li>Prefer a direct ride? Message us on WhatsApp</li></ul>';
 const pills = (L, cur) => `<div class="pill">${[['airport-transfers', 'Airport transfers'], ['island-tours', 'Island tours'], ['boat-and-snorkel', 'Boat and snorkel']].map(([s, n]) => `<a href="${L(s)}"${cur === s ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</div>`;
-const affPage = ({ slug, h1, kicker, title, desc, lead, heroArt, intro, groups, msg, band }) => {
+const affPage = ({ slug, h1, kicker, title, desc, lead, heroArt, keys, msg, band }) => {
   const L = mkL(0);
   out[slug + '.html'] = layout({
-    path: slug, depth: 0, title, desc, h1, kicker, lead, crumbs: [['Home', L('')], ['Book online', L('tours')], [h1, '']], cta: ctaFor(msg), current: 'tours', heroArt,
-    schema: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, url: SITE + '/' + slug, description: desc, mainEntity: { '@type': 'ItemList', itemListElement: groups.flatMap(g => g.keys).map((k, i) => ({ '@type': 'ListItem', position: i + 1, name: byKey[k].title })) } }],
-    bodyHtml: `<div class="wrap">${pills(L, slug)}${trust}<p>${esc(intro)}</p></div>` +
-      groups.map(g => `<div class="wrap" style="padding-top:0"><div class="sechead"><small>${esc(g.kicker)}</small><h2>${esc(g.title)}</h2></div><div class="offers">${g.keys.map(k => offer(k)).join('')}</div></div>`).join('') +
-      `<div class="wrap" style="padding-top:0">${DISC}</div><div class="wrap" style="padding-top:0">${bandHtml(band, msg)}</div>`,
+    path: slug, depth: 0, title, desc, h1, kicker, lead, crumbs: [['Home', L('')], [h1, '']], cta: ctaFor(msg), current: slug, heroArt, compact: true,
+    schema: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, url: SITE + '/' + slug, description: desc, mainEntity: { '@type': 'ItemList', itemListElement: keys.map((k, i) => ({ '@type': 'ListItem', position: i + 1, name: byKey[k].title })) } }],
+    bodyHtml: `<div class="wrap tight"><div class="offers">${keys.map(k => offer(k)).join('')}</div>${DISC}</div><div class="wrap tight">${bandHtml(band, msg)}</div>`,
   });
 };
 affPage({ slug: 'airport-transfers', h1: 'Airport transfers in Saint Lucia', kicker: 'Book online · Hewanorra (UVF)', title: 'Saint Lucia Airport Transfers: Book a Private Transfer from UVF',
   desc: 'Book a private airport transfer in Saint Lucia. Compare Hewanorra (UVF) one-way and round-trip transfers to your hotel, resort or villa, and check price and availability online.',
   lead: 'Land at Hewanorra and go straight to your hotel. Pick a private transfer, check the price and book it before you fly.', heroArt: 'transfers',
-  intro: 'Hewanorra (UVF) is in the south, so the ride to the north and Rodney Bay is a long one. A private transfer means your driver is booked before you land and nobody else is in the car. Choose a transfer below, or message us and we will quote you a direct ride.',
-  groups: [{ kicker: 'Start here', title: 'Most booked transfers', keys: ['airport-taxi', 'uvf-oneway', 'hewanorra-private'] }, { kicker: 'More ways to travel', title: 'Round trips and resort transfers', keys: ['uvf-roundtrip', 'resort-villa', 'uvf-hotel', 'uvf-soufriere', 'sandals-grande', 'royalton'] }, { kicker: 'Special', title: 'Occasions and departures', keys: ['luxury-uvf', 'vip-lounge'] }],
+  keys: ['airport-taxi', 'uvf-oneway', 'hewanorra-private', 'uvf-roundtrip', 'resort-villa', 'uvf-hotel', 'uvf-soufriere', 'sandals-grande', 'royalton', 'luxury-uvf', 'vip-lounge'],
   msg: 'Hi, I would like a quote for an airport transfer in Saint Lucia.', band: 'Want a direct ride with Marius?' });
 affPage({ slug: 'island-tours', h1: 'Island tours in Saint Lucia', kicker: 'Book online · Private and guided', title: 'Saint Lucia Island Tours: Soufrière, Sulphur Springs and Private Day Tours',
   desc: 'Book Saint Lucia island tours online: a private day tour with a driver, a guided Soufrière tour, the Sulphur Springs drive-in volcano, and a private tour for cruise passengers.',
   lead: 'The Pitons, the drive-in volcano and a day planned around you. Pick a tour and check the price and availability.', heroArt: 'tours',
-  intro: 'Saint Lucia is small, but the best places are far apart, so a driver makes the day. Choose a private day tour and set your own stops, or take a guided tour to Soufrière and the Sulphur Springs volcano. Cruise passengers have a private tour of their own.',
-  groups: [{ kicker: 'Your day, your route', title: 'Private day tours', keys: ['day-driver', 'cruisers'] }, { kicker: 'South coast', title: 'Soufrière and the volcano', keys: ['soufriere-guided', 'sulphur-springs'] }],
+  keys: ['day-driver', 'cruisers', 'soufriere-guided', 'sulphur-springs'],
   msg: 'Hi, I would like to plan a tour in Saint Lucia.', band: 'Want a custom day with Marius?' });
 affPage({ slug: 'boat-and-snorkel', h1: 'Boat tours and snorkelling', kicker: 'Book online · On the water', title: 'Saint Lucia Boat Tours and Snorkelling: Soufrière and Anse Cochon',
   desc: 'Book a private boat tour to Soufrière or a snorkelling tour of the Anse Cochon marine reserve in Saint Lucia. Check price and availability online.',
   lead: 'See the Pitons from the sea and swim over the reef. Pick a boat or snorkel trip and check availability.', heroArt: 'daytrips',
-  intro: 'The south coast looks different from the water. A private boat tour to Soufrière shows the Pitons from the sea, and the Anse Cochon marine reserve is a favourite for snorkelling. We can also drive you to the dock and back.',
-  groups: [{ kicker: 'On the sea', title: 'Boat and snorkel trips', keys: ['boat-soufriere', 'anse-cochon'] }],
+  keys: ['boat-soufriere', 'anse-cochon'],
   msg: 'Hi, I would like a ride to a boat or snorkel trip in Saint Lucia.', band: 'Need a ride to the dock?' });
 
 /* about */
