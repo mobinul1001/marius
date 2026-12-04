@@ -256,3 +256,6 @@ pre{white-space:pre-wrap;font:500 .92rem/1.5 'Manrope',sans-serif;background:rgb
 .s-services .aff{margin-top:20px}
 @media(max-width:760px){.aff a{padding:11px 15px}}
 .fares .bk{color:#ffc53d;font-weight:800;text-decoration:none}.fares .bk:hover{text-decoration:underline;text-underline-offset:4px}
+
+@media(max-width:1240px){.links{display:none}.menu-btn{display:grid}.nav{gap:12px}.nav .btn.btn-sm{margin-left:auto}}
+.links{gap:20px;font-size:.9rem}

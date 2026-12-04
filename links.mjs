@@ -207,6 +207,62 @@ export const LINKS = [
   "group": "isl",
   "flag": "",
   "url": "https://getyourguide.stay22.com/marc/-N26KRdw8R"
+ },
+ {
+  "key": "slu-soufriere",
+  "line": 6,
+  "title": "George F. L. Charles Airport Transfer to or from Soufrière",
+  "group": "cru",
+  "flag": "",
+  "url": "https://getyourguide.stay22.com/marc/tL-7hDBIj4"
+ },
+ {
+  "key": "castries-guided",
+  "line": 86,
+  "title": "From Castries: Saint Lucia Island Guided Tour",
+  "group": "cru",
+  "flag": "",
+  "url": "https://getyourguide.stay22.com/marc/_H04CvD-TA"
+ },
+ {
+  "key": "island-dream",
+  "line": 93,
+  "title": "Half-Day Saint Lucia Island Dream Tour",
+  "group": "cru",
+  "flag": "",
+  "url": "https://getyourguide.stay22.com/marc/tO8qJuq9XU"
+ },
+ {
+  "key": "pigeon-point",
+  "line": 136,
+  "title": "Pigeon Point and Castries Paradise Tour",
+  "group": "cru",
+  "flag": "",
+  "url": "https://getyourguide.stay22.com/marc/oFlUyu_eJ1"
+ },
+ {
+  "key": "pigeon-relaxer",
+  "line": 114,
+  "title": "Pigeon Island Ultimate Relaxer Experience",
+  "group": "cru",
+  "flag": "",
+  "url": "https://getyourguide.stay22.com/marc/m2JKfs5fUx"
+ },
+ {
+  "key": "heritage",
+  "line": 134,
+  "title": "Historical St Lucia: Heritage, Castries and Gros Islet",
+  "group": "cru",
+  "flag": "",
+  "url": "https://getyourguide.stay22.com/marc/gPGEbrvoLV"
+ },
+ {
+  "key": "luxury-island",
+  "line": 92,
+  "title": "St Lucia Luxury Transfers and Island Tours",
+  "group": "cru",
+  "flag": "",
+  "url": "https://getyourguide.stay22.com/marc/3hwKRfw_pe"
  }
 ];
 export const byKey = Object.fromEntries(LINKS.map(l => [l.key, l]));
