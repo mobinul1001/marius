@@ -255,3 +255,4 @@ pre{white-space:pre-wrap;font:500 .92rem/1.5 'Manrope',sans-serif;background:rgb
 .aff a:hover{border-color:#ffc53d;color:#ffc53d}
 .s-services .aff{margin-top:20px}
 @media(max-width:760px){.aff a{padding:11px 15px}}
+.fares .bk{color:#ffc53d;font-weight:800;text-decoration:none}.fares .bk:hover{text-decoration:underline;text-underline-offset:4px}

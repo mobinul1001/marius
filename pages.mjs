@@ -207,8 +207,8 @@ function layout({ path, depth, title, desc, h1, kicker, lead, crumbs, factsHtml 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 ${STAY22}${CLARITY}<style>${CSS}${MODERN}${LEAD_CSS}</style></head><body>
-<header class="nav"><a class="brand" href="${L('')}" aria-label="${BRAND} home">${logo}<span>${BRAND}</span></a><nav class="links" aria-label="Primary">${nav}</nav><a class="btn btn-gold" href="${home}book">Book a ride</a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></header>
-<nav class="mnav" id="mnav" aria-label="Menu">${nav}<a class="btn btn-gold" href="${home}book">Book a ride</a></nav>
+<header class="nav"><a class="brand" href="${L('')}" aria-label="${BRAND} home">${logo}<span>${BRAND}</span></a><nav class="links" aria-label="Primary">${nav}</nav><a class="btn btn-gold" href="${L('airport-transfers')}">Book a ride</a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></header>
+<nav class="mnav" id="mnav" aria-label="Menu">${nav}<a class="btn btn-gold" href="${L('airport-transfers')}">Book a ride</a></nav>
 <section class="hero${compact ? ' compact' : ''}"><div class="heroart">${art(heroArt)}</div><div class="in"><p class="crumbs">${crumbHtml}</p><p class="kick">${esc(kicker)}</p><h1>${h1}</h1><p class="lead">${esc(lead)}</p><div class="cta">${cta}</div><p class="rate"><span class="stars" aria-hidden="true">★★★★★</span> <b>5.0</b> · 62 Google reviews</p></div></section>
 ${factsHtml}
 <main>${bodyHtml.replace(/<div class="wrap[^"]*"(?: style="[^"]*")?>\s*<\/div>/g, '')}</main>
@@ -294,6 +294,15 @@ const BLURB = {
   'sulphur-springs': 'See the drive-in volcano at Sulphur Springs and stop at a waterfall.',
   'cruisers': 'A private tour for cruise passengers who want to see the island like a local.',
   'boat-soufriere': 'See the south coast from the water on a private boat tour to Soufrière.',
+  'chocolate': 'Make chocolate from cocoa bean to bar, combined with a mud bath or a beach stop.',
+  'gros-piton': 'Hike Gros Piton, one of the two volcanic peaks that define Saint Lucia’s skyline.',
+  'tet-paul': 'A guided walk on the Tet Paul nature trail with views over the Pitons.',
+  'birdwatching': 'An early birdwatching hike with breakfast and a guide.',
+  'horse': 'Ride through the countryside and along the coast on horseback.',
+  'zipline': 'Fly through the rainforest canopy on a zipline.',
+  'food-tour': 'Walk, eat and learn about Saint Lucian food with a local.',
+  'food-tasting': 'A food tasting and sightseeing experience around Saint Lucia.',
+  'marigot-banana': 'Visit Marigot Bay and a banana plantation on one tour.',
   'anse-cochon': 'Snorkel in the Anse Cochon marine reserve, one of the island’s best known reef spots.',
 };
 const offer = (k, cta = 'Check price and availability') => { const l = byKey[k];
@@ -317,7 +326,7 @@ affPage({ slug: 'airport-transfers', h1: 'Airport transfers in Saint Lucia', kic
 affPage({ slug: 'island-tours', h1: 'Island tours in Saint Lucia', kicker: 'Book online · Private and guided', title: 'Saint Lucia Island Tours: Soufrière, Sulphur Springs and Private Day Tours',
   desc: 'Book Saint Lucia island tours online: a private day tour with a driver, a guided Soufrière tour, the Sulphur Springs drive-in volcano, and a private tour for cruise passengers.',
   lead: 'The Pitons, the drive-in volcano and a day planned around you. Pick a tour and check the price and availability.', heroArt: 'tours',
-  keys: ['day-driver', 'cruisers', 'soufriere-guided', 'sulphur-springs'],
+  keys: ['day-driver', 'cruisers', 'soufriere-guided', 'sulphur-springs', 'marigot-banana', 'chocolate', 'gros-piton', 'tet-paul', 'food-tour', 'food-tasting', 'birdwatching', 'horse', 'zipline'],
   msg: 'Hi, I would like to plan a tour in Saint Lucia.', band: 'Want a custom day with Marius?' });
 affPage({ slug: 'boat-and-snorkel', h1: 'Boat tours and snorkelling', kicker: 'Book online · On the water', title: 'Saint Lucia Boat Tours and Snorkelling: Soufrière and Anse Cochon',
   desc: 'Book a private boat tour to Soufrière or a snorkelling tour of the Anse Cochon marine reserve in Saint Lucia. Check price and availability online.',

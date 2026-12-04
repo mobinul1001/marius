@@ -135,6 +135,78 @@ export const LINKS = [
   "group": "sea",
   "flag": "",
   "url": "https://getyourguide.stay22.com/marc/UFcHvAiGQM"
+ },
+ {
+  "key": "chocolate",
+  "line": 36,
+  "title": "Private Chocolate Making, Mud Bath or Beach Tour",
+  "group": "isl",
+  "flag": "",
+  "url": "https://getyourguide.stay22.com/marc/5VU0w3hVgT"
+ },
+ {
+  "key": "gros-piton",
+  "line": 65,
+  "title": "Majestic Gros Piton Hiking Day Trip",
+  "group": "isl",
+  "flag": "",
+  "url": "https://getyourguide.stay22.com/marc/L_hHhuCWsy"
+ },
+ {
+  "key": "tet-paul",
+  "line": 66,
+  "title": "Tet Paul Nature Trail Hiking Tour",
+  "group": "isl",
+  "flag": "",
+  "url": "https://getyourguide.stay22.com/marc/YFom005bai"
+ },
+ {
+  "key": "birdwatching",
+  "line": 72,
+  "title": "Birdwatching Hike with Breakfast and a Guide",
+  "group": "isl",
+  "flag": "",
+  "url": "https://getyourguide.stay22.com/marc/LuApz1RlGG"
+ },
+ {
+  "key": "horse",
+  "line": 82,
+  "title": "Horseback Riding Adventure",
+  "group": "isl",
+  "flag": "",
+  "url": "https://getyourguide.stay22.com/marc/paOzimofpj"
+ },
+ {
+  "key": "zipline",
+  "line": 124,
+  "title": "Adrenaline Zipline in St Lucia",
+  "group": "isl",
+  "flag": "",
+  "url": "https://getyourguide.stay22.com/marc/DgQZIJVUGj"
+ },
+ {
+  "key": "food-tour",
+  "line": 130,
+  "title": "Lucian Food Tours: Walk, Eat and Learn with a Local",
+  "group": "isl",
+  "flag": "",
+  "url": "https://getyourguide.stay22.com/marc/IrnfssP5Gg"
+ },
+ {
+  "key": "food-tasting",
+  "line": 131,
+  "title": "Saint Lucia Food Tasting and Sightseeing Experience",
+  "group": "isl",
+  "flag": "",
+  "url": "https://getyourguide.stay22.com/marc/AziToQW1js"
+ },
+ {
+  "key": "marigot-banana",
+  "line": 138,
+  "title": "Marigot Bay and Banana Plantation Tour",
+  "group": "isl",
+  "flag": "",
+  "url": "https://getyourguide.stay22.com/marc/-N26KRdw8R"
  }
 ];
 export const byKey = Object.fromEntries(LINKS.map(l => [l.key, l]));
