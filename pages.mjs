@@ -213,7 +213,7 @@ ${STAY22}${CLARITY}<style>${CSS}${MODERN}${LEAD_CSS}</style></head><body>
 ${factsHtml}
 <main>${bodyHtml.replace(/<div class="wrap[^"]*"(?: style="[^"]*")?>\s*<\/div>/g, '')}</main>
 ${leadHtml(path || 'home')}
-<footer class="foot"><div class="g"><div><h3>${BRAND}</h3><p style="opacity:.85">Taxi service in Castries, Saint Lucia. Airport transfers, island tours and day trips with a local driver.</p></div>
+<footer class="foot"><div class="g"><div><h3>${BRAND}</h3><p style="opacity:.85">Taxi service in Castries, Saint Lucia. Airport transfers, island tours and day trips with a local driver.</p><p style="margin-top:10px"><a href="tel:+${WA}">Call ${PHONE}</a><a href="${wa('Hi, I would like a quote for a ride in Saint Lucia.')}" target="_blank" rel="noopener">WhatsApp ${PHONE}</a></p></div>
 <div><h3>Explore</h3><a href="${L('')}">Home</a><a href="${L('about')}">About</a><a href="${L('tours')}">Tours</a><a href="${L('tours/' + tour.slug)}">North island tour</a><a href="${L('airport-transfers')}">Airport transfers</a><a href="${L('island-tours')}">Island tours</a><a href="${L('boat-and-snorkel')}">Boat and snorkel</a><a href="${L('contact')}">Contact</a></div>
 <div><h3>Destinations</h3>${dests.map(d => `<a href="${L('destinations/' + d.slug)}">${esc(d.name)}</a>`).join('')}</div></div>
 <small>© ${new Date().getFullYear()} ${BRAND} · Castries, Saint Lucia · Website by <a href="https://whitelabelwebsitedevelopment.com/" target="_blank" rel="noopener" style="display:inline;text-decoration:underline">White Label Website Development</a></small></footer>
