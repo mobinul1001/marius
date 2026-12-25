@@ -2,6 +2,8 @@ import fs from 'fs';
 import { art } from './art.mjs';
 import { LEAD_CSS, leadHtml, LEAD_JS } from './lead.mjs';
 import { LINKS, byKey } from './links.mjs';
+import { renderBlog } from './blog/engine.mjs';
+import { POSTS } from './blog/posts.mjs';
 
 const STAY22 = `<script>
   (function (s, t, a, y, twenty, two) {
@@ -195,8 +197,8 @@ function layout({ path, depth, title, desc, h1, kicker, lead, crumbs, factsHtml 
   const L = p => { const href = root + (p === '' ? 'index.html' : p + '.html'); return CLEAN ? (p === '' ? root || './' : root + p) : href; };
   const url = SITE + (path ? '/' + path : '/');
   const crumbHtml = crumbs.map((c, i) => i < crumbs.length - 1 ? `<a href="${c[1]}">${esc(c[0])}</a>` : esc(c[0])).join(' / ');
-  const bc = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c[0], item: i === 0 ? SITE + '/' : (i === crumbs.length - 1 ? url : SITE + '/tours') })).map(x => { if (!x.item) delete x.item; return x; }) };
-  const nav = [['airport-transfers', 'Airport transfers'], ['cruise-port-tours', 'Cruise tours'], ['island-tours', 'Island tours'], ['boat-and-snorkel', 'Boat & snorkel'], ['tours', 'Tours'], ['about', 'About'], ['contact', 'Contact']].map(([p, n]) => `<a href="${L(p)}"${current === p ? ' aria-current="page"' : ''}>${n.replace('&', '&amp;')}</a>`).join('');
+  const bc = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c[0], item: i === 0 ? SITE + '/' : (i === crumbs.length - 1 ? url : SITE + (c[0] === 'Blog' ? '/blog' : '/tours')) })).map(x => { if (!x.item) delete x.item; return x; }) };
+  const nav = [['airport-transfers', 'Airport transfers'], ['cruise-port-tours', 'Cruise tours'], ['island-tours', 'Island tours'], ['boat-and-snorkel', 'Boat & snorkel'], ['tours', 'Tours'], ['blog', 'Blog'], ['about', 'About'], ['contact', 'Contact']].map(([p, n]) => `<a href="${L(p)}"${current === p ? ' aria-current="page"' : ''}>${n.replace('&', '&amp;')}</a>`).join('');
   const home = L('') + '#';
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -216,7 +218,7 @@ ${factsHtml}
 <main>${bodyHtml.replace(/<div class="wrap[^"]*"(?: style="[^"]*")?>\s*<\/div>/g, '')}</main>
 ${leadHtml(path || 'home')}
 <footer class="foot"><div class="g"><div><h3>${BRAND}</h3><p style="opacity:.85">Taxi service in Castries, Saint Lucia. Airport transfers, island tours and day trips with a local driver.</p><p style="margin-top:10px"><a href="tel:+${WA}">Call ${PHONE}</a><a href="${wa('Hi, I would like a quote for a ride in Saint Lucia.')}" target="_blank" rel="noopener">WhatsApp ${PHONE}</a></p></div>
-<div><h3>Explore</h3><a href="${L('')}">Home</a><a href="${L('about')}">About</a><a href="${L('tours')}">Tours</a><a href="${L('tours/' + tour.slug)}">North island tour</a><a href="${L('airport-transfers')}">Airport transfers</a><a href="${L('cruise-port-tours')}">Cruise tours</a><a href="${L('island-tours')}">Island tours</a><a href="${L('boat-and-snorkel')}">Boat and snorkel</a><a href="${L('contact')}">Contact</a></div>
+<div><h3>Explore</h3><a href="${L('')}">Home</a><a href="${L('about')}">About</a><a href="${L('tours')}">Tours</a><a href="${L('blog')}">Blog</a><a href="${L('tours/' + tour.slug)}">North island tour</a><a href="${L('airport-transfers')}">Airport transfers</a><a href="${L('cruise-port-tours')}">Cruise tours</a><a href="${L('island-tours')}">Island tours</a><a href="${L('boat-and-snorkel')}">Boat and snorkel</a><a href="${L('contact')}">Contact</a></div>
 <div><h3>Destinations</h3>${dests.map(d => `<a href="${L('destinations/' + d.slug)}">${esc(d.name)}</a>`).join('')}</div></div>
 <small>© ${new Date().getFullYear()} ${BRAND} · Castries, Saint Lucia · Website by <a href="https://whitelabelwebsitedevelopment.com/" target="_blank" rel="noopener" style="display:inline;text-decoration:underline">White Label Website Development</a></small></footer>
 <a class="fab" href="${wa('Hi, I would like a quote for a ride in Saint Lucia.')}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${waIcon}</a>
@@ -391,8 +393,11 @@ affPage({ slug: 'boat-and-snorkel', h1: 'Boat tours and snorkelling', kicker: 'B
   }).replace('<meta charset="UTF-8">', '<meta charset="UTF-8"><base href="/"><meta name="robots" content="noindex">').replace(/<link rel="canonical"[^>]*>/, '');
 }
 
+/* blog */
+renderBlog({ out, posts: POSTS, layout, mkL, offer, esc, SITE, BRAND });
+
 /* sitemap + robots */
-const paths = ['', 'about', 'contact', 'tours', 'airport-transfers', 'cruise-port-tours', 'island-tours', 'boat-and-snorkel', 'tours/' + tour.slug, ...dests.map(d => 'destinations/' + d.slug)];
+const paths = ['', 'about', 'contact', 'tours', 'airport-transfers', 'cruise-port-tours', 'island-tours', 'boat-and-snorkel', 'tours/' + tour.slug, ...dests.map(d => 'destinations/' + d.slug), 'blog', ...POSTS.map(p => 'blog/' + p.slug)];
 out['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map(p => `  <url><loc>${SITE}/${p}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>`).join('\n')}\n</urlset>\n`;
 out['robots.txt'] = `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`;
 
