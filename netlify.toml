@@ -11,12 +11,6 @@
   to = "/tours.html"
   status = 200
 
-# /blog is both blog.html and a folder (blog/...).
-[[redirects]]
-  from = "/blog"
-  to = "/blog.html"
-  status = 200
-
 [[headers]]
   for = "/*"
   [headers.values]

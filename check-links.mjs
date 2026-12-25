@@ -1,9 +1,9 @@
 /* Verifies that every affiliate link in dist/ is copied exactly from the Stay22 CSV, and that no direct GetYourGuide link slipped in.
-   usage: node check-links.mjs blog/owner-links.txt */
+   usage: node check-links.mjs path/to/affiliate.csv */
 import fs from 'fs';
 import path from 'path';
 const csv = fs.readFileSync(process.argv[2], 'utf8');
-const allowed = new Set([...csv.matchAll(/https:\/\/(?:getyourguide|booking|hotelscom|trip)\.stay22\.com\/marc\/[A-Za-z0-9_-]+/g)].map(m => m[0]));
+const allowed = new Set([...csv.matchAll(/https:\/\/getyourguide\.stay22\.com\/marc\/[A-Za-z0-9_-]+/g)].map(m => m[0]));
 const files = []; (function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); fs.statSync(p).isDirectory() ? walk(p) : p.endsWith('.html') && files.push(p); } })('dist');
 let bad = 0, total = 0; const seen = new Set();
 for (const f of files) {
