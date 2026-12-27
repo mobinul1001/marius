@@ -255,6 +255,15 @@ html{background:#04101d}
 .mapnote{color:var(--mut);margin:0 0 28px}.mapfull{display:inline-block;margin:10px 0 0;font-size:.88rem;color:var(--gold)}.mapbox iframe{width:100%;height:428px;border:1px solid var(--line);border-radius:18px;background:#0a1f33}
 @media(max-width:1100px){.hotels{grid-template-columns:repeat(2,1fr)}.areas{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.hotels,.areas{grid-template-columns:1fr}}
+
+.ftop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 16px;padding:12px 14px;background:var(--glass);border:1px solid var(--line);border-radius:16px;position:relative;z-index:5}
+.ftop input[type=search]{width:210px;margin:0;padding:9px 12px}
+.ftop details{position:relative}.ftop summary{list-style:none;cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:.9rem;font-weight:700;color:var(--txt);background:rgba(255,255,255,.05);user-select:none}
+.ftop summary::-webkit-details-marker{display:none}.ftop summary:after{content:' ▾';color:var(--gold)}.ftop details[open] summary,.ftop summary.on{border-color:var(--gold)}.ftop summary b{background:var(--gold);color:var(--ink);border-radius:999px;font-size:.72rem;padding:1px 7px;margin-left:4px}
+.ftop .pnl{position:absolute;top:calc(100% + 8px);left:0;min-width:220px;background:#0c2238;border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.ftop .pnl label{display:flex;gap:8px;align-items:center;margin:8px 0;font-size:.92rem;cursor:pointer;white-space:nowrap}.ftop .pnl em{color:var(--mut);font-style:normal;font-size:.8rem}
+.ftop .ftl{display:none}
+@media(max-width:640px){.ftop input[type=search]{width:100%}.ftop .pnl{min-width:200px}}
 .gnote{font-size:.86rem;color:var(--mut);margin:12px 2px 0}
 .card img.ph{object-fit:cover;background:#12304d}
 .heroart img{width:100%;height:100%;object-fit:cover;display:block}
@@ -418,17 +427,22 @@ const sideGroups = (items, order, pref = []) => order.map(g => { const c = {}; i
   const o = Object.entries(c).filter(([, n]) => n < items.length || order.length === 1).sort((a, b) => (pref.indexOf(a[0]) + 99) % 99 - (pref.indexOf(b[0]) + 99) % 99); return o.length ? `<fieldset><legend>${TITLES[g]}</legend>${o.map(([v, n]) => `<label><input type="checkbox" name="${g}" value="${esc(v)}"> ${esc(v)} <em>${n}</em></label>`).join('')}</fieldset>` : ''; }).join('');
 const SHOPJS = `<script>(function(){var c=[].slice.call(document.querySelectorAll('[data-tags]')),q=document.getElementById('q'),inp=[].slice.call(document.querySelectorAll('.flt input[type=checkbox]'));function f(){var g={},act=false,n=0,s=q?q.value.toLowerCase().trim():'';inp.forEach(function(e){if(e.checked){(g[e.name]=g[e.name]||[]).push(e.name+':'+e.value);act=true}});if(s)act=true;c.forEach(function(e){var t=e.dataset.tags.split('|'),ok=Object.keys(g).every(function(k){return g[k].some(function(x){return t.indexOf(x)>-1})})&&(!s||e.textContent.toLowerCase().indexOf(s)>-1);e.style.display=ok?'':'none';if(ok)n++});document.querySelectorAll('.offer.fill').forEach(function(e){e.style.display=act?'none':''});var ct=document.getElementById('cnt');if(ct)ct.textContent=n+' of '+c.length+' shown';var nr=document.getElementById('nr');if(nr)nr.style.display=n?'none':'block'}inp.forEach(function(e){e.addEventListener('input',f)});if(q)q.addEventListener('input',f);var rs=document.getElementById('rs');if(rs)rs.onclick=function(){if(q)q.value='';inp.forEach(function(e){e.checked=false});f();document.querySelectorAll('.areas button').forEach(function(b){b.setAttribute('aria-pressed','false')})};window.shopF=f;f()})();</script>`;
 const shopWrap = (side, gridHtml) => side ? `<div class="shop"><aside class="flt" aria-label="Filter"><h2>Filter</h2><input type="search" id="q" placeholder="Search" aria-label="Search">${side}<button type="button" id="rs">Clear all</button></aside><div><div class="shopbar"><span id="cnt"></span></div>${gridHtml}<p class="noresult" id="nr">Nothing matches. Clear the filter to see everything.</p></div></div>${SHOPJS}` : gridHtml;
+
+const ddGroups = (items, order, pref = []) => order.map(g => { const c = {}; items.forEach(t => t.forEach(x => { if (x.startsWith(g + ':')) c[x.slice(g.length + 1)] = (c[x.slice(g.length + 1)] || 0) + 1; }));
+  const o = Object.entries(c).filter(([, n]) => n < items.length); return o.length ? `<details data-g="${g}"><summary>${TITLES[g]}</summary><div class="pnl">${o.map(([v, n]) => `<label><input type="checkbox" name="${g}" value="${esc(v)}"> ${esc(v)} <em>${n}</em></label>`).join('')}</div></details>` : ''; }).join('');
+const DDJS = `<script>(function(){var ds=[].slice.call(document.querySelectorAll('.ftop details'));function u(){ds.forEach(function(d){var n=d.querySelectorAll('input:checked').length,s=d.querySelector('summary'),b=s.querySelector('b');if(b)b.remove();s.classList.toggle('on',n>0);if(n){b=document.createElement('b');b.textContent=n;s.appendChild(b)}})}document.querySelectorAll('.ftop input').forEach(function(i){i.addEventListener('input',u)});document.getElementById('rs').addEventListener('click',u);document.addEventListener('click',function(e){ds.forEach(function(d){if(!d.contains(e.target))d.open=false})});ds.forEach(function(d){d.addEventListener('toggle',function(){if(d.open)ds.forEach(function(o){if(o!==d)o.open=false})})})})();</script>`;
+const shopTop = (dd, gridHtml) => dd ? `<div class="flt ftop" role="search" aria-label="Filter"><input type="search" id="q" placeholder="Search" aria-label="Search">${dd}<button type="button" id="rs">Clear all</button></div><div class="shopbar"><span id="cnt"></span></div>${gridHtml}<p class="noresult" id="nr">Nothing matches. Clear the filter to see everything.</p>${SHOPJS}${DDJS}` : gridHtml;
 const grp = g => `<section class="ap"${g.id ? ` id="${g.id}"` : ''}><div class="sechead"><small>${esc(g.kicker)}</small><h2>${esc(g.title)}</h2></div><div class="offers one">${g.keys.map(k => offer(k)).join('')}</div>${g.note ? `<p class="gnote">${esc(g.note)}</p>` : ''}</section>`;
 const affKeys = {}, affChips = {};
 const affPage = ({ slug, h1, kicker, title, desc, lead, heroArt, photo, keys, top = null, moreTitle = '', msg, band, grid = 'g3', span = '', fill = '', chips = {} }) => {
   affKeys[slug] = keys; Object.assign(affChips, chips);
   const gridInner = keys.map((k, i) => offer(k, undefined, i === 0 ? span : '', chips[k] || '').replace('<article', `<article data-tags="${tagsOf(k, chips[k]).join('|')}"`)).join('');
-  const side = !top && keys.length > 4 ? sideGroups(keys.map(k => tagsOf(k, chips[k])), ['ap', 'sty', 'pop']) : '';
+  const side = !top && keys.length > 4 ? ddGroups(keys.map(k => tagsOf(k, chips[k])), ['ap', 'sty']) : '';
   const L = mkL(0), all = [...(top || []).flatMap(g => g.keys), ...keys];
   out[slug + '.html'] = layout({
     path: slug, depth: 0, title, desc, h1, kicker, lead, crumbs: [['Home', L('')], [h1, '']], cta: ctaFor(msg), current: slug, heroArt, photo, compact: true,
     schema: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, url: SITE + '/' + slug, description: desc, mainEntity: { '@type': 'ItemList', itemListElement: all.map((k, i) => ({ '@type': 'ListItem', position: i + 1, name: byKey[k].title })) } }],
-    bodyHtml: `<div class="wrap tight">${top ? `<div class="aps">${top.map(grp).join('')}</div>` : ''}${top && keys.length ? `<div class="sechead" style="margin-top:30px"><small>More options</small><h2>${esc(moreTitle)}</h2></div>` : ''}${keys.length ? shopWrap(side, `<div class="offers ${grid}">${gridInner}${fill ? fillCards(L, keys.length + (top ? 0 : 0)) : ''}</div>`) : ''}</div>`,
+    bodyHtml: `<div class="wrap tight">${top ? `<div class="aps">${top.map(grp).join('')}</div>` : ''}${top && keys.length ? `<div class="sechead" style="margin-top:30px"><small>More options</small><h2>${esc(moreTitle)}</h2></div>` : ''}${keys.length ? shopTop(side, `<div class="offers ${grid}">${gridInner}${fill ? fillCards(L, keys.length + (top ? 0 : 0)) : ''}</div>`) : ''}</div>`,
   });
 };
 affPage({ slug: 'airport-transfers', h1: 'Airport transfers in Saint Lucia', kicker: 'Book online · Both airports', title: 'Saint Lucia Airport Transfers: Hewanorra (UVF) and George F. L. Charles (SLU)',
@@ -460,12 +474,12 @@ affPage({ slug: 'boat-and-snorkel', h1: 'Boat tours and snorkelling', kicker: 'B
   const seen = new Set(), cards = [];
   for (const g of Object.keys(G)) for (const k of affKeys[SL[g]]) { if (seen.has(k)) continue; seen.add(k); cards.push([k, g]); }
   const T = cards.map(([k, g]) => tagsOf(k, affChips[k], G[g]));
-  const side = sideGroups(T, ['type', 'ap', 'sty', 'pop']);
+  const side = ddGroups(T, ['type', 'ap', 'sty']);
   const grid = `<div class="offers g3" id="grid">${cards.map(([k, g], i) => offer(k, undefined, '', affChips[k] || '').replace('<article', `<article data-tags="${T[i].join('|')}"`)).join('')}<a class="offer fill fill-t" href="${L('contact')}"><div class="bd"><h3>Want a day planned around you?</h3><p>Tell us where you want to go and when.</p><span class="btn btn-ghost">Contact us →</span></div></a></div>`;
   out['all-tours.html'] = layout({
     path: 'all-tours', depth: 0, title: 'All Saint Lucia Tours and Transfers: Filter by Type and Airport', desc: 'Every airport transfer, cruise port tour, island tour and boat trip we recommend in Saint Lucia in one place. Filter by type or airport and view details.',
     h1: 'All tours and transfers', kicker: 'Book online · Filter and compare', lead: 'Pick a type, or search by name, and open any tour to see its details and price.', crumbs: [['Home', L('')], ['All tours', '']], cta: ctaFor(''), current: 'all-tours', heroArt: 'tours', photo: 'island', compact: true,
-    bodyHtml: `<div class="wrap tight">${shopWrap(side, grid)}</div>`,
+    bodyHtml: `<div class="wrap tight">${shopTop(side, grid)}</div>`,
   });
 }
 
