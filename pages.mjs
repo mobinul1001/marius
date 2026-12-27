@@ -264,6 +264,10 @@ html{background:#04101d}
 .ftop .pnl label{display:flex;gap:8px;align-items:center;margin:8px 0;font-size:.92rem;cursor:pointer;white-space:nowrap}.ftop .pnl em{color:var(--mut);font-style:normal;font-size:.8rem}
 .ftop .ftl{display:none}
 @media(max-width:640px){.ftop input[type=search]{width:100%}.ftop .pnl{min-width:200px}}
+
+.offers.g4{grid-template-columns:repeat(4,1fr)!important;gap:18px}
+@media(max-width:1000px){.offers.g4{grid-template-columns:repeat(2,1fr)!important}}@media(max-width:640px){.offers.g4{grid-template-columns:1fr!important}}
+.rel{margin-top:26px}.rel .sechead{margin-bottom:14px}
 .gnote{font-size:.86rem;color:var(--mut);margin:12px 2px 0}
 .card img.ph{object-fit:cover;background:#12304d}
 .heroart img{width:100%;height:100%;object-fit:cover;display:block}
@@ -465,6 +469,23 @@ affPage({ slug: 'boat-and-snorkel', h1: 'Boat tours and snorkelling', kicker: 'B
   lead: 'See the Pitons from the sea and swim over the reef. Pick a boat or snorkel trip and check availability.', heroArt: 'daytrips', photo: 'boat',
   keys: ['boat-soufriere', 'anse-cochon'],
   grid: 'g2', msg: 'Hi, I would like a ride to a boat or snorkel trip in Saint Lucia.', band: 'Need a ride to the dock?' });
+
+/* related affiliate offers on tour and destination pages */
+{
+  const grid4 = ks => `<div class="offers g4">${ks.map(k => offer(k)).join('')}</div>`;
+  const sec = (title, ks) => `<div class="wrap rel" style="padding-top:0"><div class="sechead"><small>Book online</small><h2>${title}</h2></div>${grid4(ks)}</div>`;
+  const REL = {
+    ['tours/' + tour.slug]: ['Related tours you can book online', ['castries-guided', 'pigeon-point', 'heritage', 'island-dream']],
+    'destinations/pigeon-island': ['Pigeon Island tours you can book online', ['pigeon-relaxer', 'pigeon-point', 'heritage', 'castries-guided']],
+    'destinations/toraille-waterfall': ['Tours near Toraille Waterfall', ['sulphur-springs', 'soufriere-guided', 'day-driver', 'chocolate']],
+    'destinations/sugar-beach': ['Pitons and Soufrière tours you can book online', ['soufriere-guided', 'boat-soufriere', 'gros-piton', 'tet-paul']],
+    'destinations/marigot-bay': ['Tours around Marigot Bay', ['marigot-banana', 'anse-cochon', 'day-driver', 'castries-guided']],
+  };
+  for (const [p, [t, ks]] of Object.entries(REL)) out[p + '.html'] = out[p + '.html'].replace('</main>', sec(t, ks) + '</main>');
+  const mark = '<p>We also do airport transfers, hotel and restaurant rides, and custom days. Tell us what you want to see.</p>';
+  out['tours.html'] = out['tours.html'].replace(mark, mark + `<div class="rel">${grid4(['day-driver', 'uvf-oneway', 'resort-villa', 'food-tour'])}</div>`);
+}
+
 
 /* all tours with filter */
 {
