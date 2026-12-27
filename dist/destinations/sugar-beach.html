@@ -213,6 +213,11 @@ html{background:#04101d}
 .offers.g4{grid-template-columns:repeat(4,1fr)!important;gap:18px}
 @media(max-width:1000px){.offers.g4{grid-template-columns:repeat(2,1fr)!important}}@media(max-width:640px){.offers.g4{grid-template-columns:1fr!important}}
 .rel{margin-top:26px}.rel .sechead{margin-bottom:14px}
+/* responsive fixes */
+.two>*,.cbox>*,form.q>*{min-width:0}form.q input,form.q select,form.q textarea{max-width:100%;min-width:0;box-sizing:border-box}
+.offer .tag,.offer .chip,.hotel .hph small,.hotel .hph .hm{font-size:.75rem}.offer .chip{font-size:.75rem!important}
+.foot a{padding:7px 0}.mapnote a,#mfull{display:inline-block;padding:8px 0}
+@media(max-width:640px){.ftop details{position:static}.ftop .pnl{left:0;right:0;min-width:0;max-width:none;white-space:normal}.ftop .pnl label{white-space:normal}.ftop .pnl input[type=checkbox]{width:20px;height:20px}}
 .gnote{font-size:.86rem;color:var(--mut);margin:12px 2px 0}
 .card img.ph{object-fit:cover;background:#12304d}
 .heroart img{width:100%;height:100%;object-fit:cover;display:block}
