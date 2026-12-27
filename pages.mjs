@@ -195,14 +195,14 @@ form.q input,form.q select,form.q textarea{background:rgba(255,255,255,.07);bord
 @media(max-width:1000px){.cards:has(> :nth-child(4):last-child){grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.cards:has(> :nth-child(3):last-child),.cards:has(> :nth-child(4):last-child){grid-template-columns:1fr!important}}
 .offers.g3,.offers.g2{grid-template-columns:repeat(2,1fr)!important;gap:14px}
-.offer{display:grid;grid-template-columns:116px 1fr;gap:0 14px;align-items:start;padding:14px;justify-content:stretch}
-.offer .oph{width:116px;height:116px;aspect-ratio:1/1;margin:0;border-radius:12px;object-fit:cover;display:block}
-.offer .bd h3{font-size:1rem;line-height:1.25;margin:0 0 4px}.offer .bd p{font-size:.84rem;margin:0 0 8px}
+.offer{display:grid;grid-template-columns:150px 1fr;gap:0 18px;align-items:center;padding:16px;justify-content:stretch}
+.offer .oph{width:150px;height:150px;aspect-ratio:1/1;margin:0;border-radius:50%;object-fit:cover;display:block;border:3px solid rgba(255,197,61,.55);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.offer .bd h3{font-size:1.05rem;line-height:1.25;margin:0 0 4px}.offer .bd p{font-size:.84rem;margin:0 0 8px}
 .offer .btn{width:auto;padding:9px 16px;font-size:.86rem}.offer .via{text-align:left;margin-top:5px;font-size:.72rem}
-.offer .chip{top:20px;left:20px;right:auto;font-size:.66rem;padding:3px 8px}
+.offer .chip{top:14px;left:14px;right:auto;font-size:.66rem;padding:3px 8px}
 .offer.fill{grid-template-columns:1fr;align-content:center}.offer.fill .btn{width:auto}
 @media(max-width:760px){.offers.g3,.offers.g2{grid-template-columns:1fr!important}}
-@media(max-width:420px){.offer{grid-template-columns:92px 1fr}.offer .oph{width:92px;height:92px}}
+@media(max-width:420px){.offer{grid-template-columns:104px 1fr;gap:0 12px}.offer .oph{width:104px;height:104px}}
 .gnote{font-size:.86rem;color:var(--mut);margin:12px 2px 0}
 .card img.ph{object-fit:cover;background:#12304d}
 .heroart img{width:100%;height:100%;object-fit:cover;display:block}
@@ -346,9 +346,9 @@ const BLURB = {
   'luxury-island': 'Luxury transfers and island tours from Castries.',
   'anse-cochon': 'Snorkel in the Anse Cochon marine reserve, one of the island’s best known reef spots.',
 };
-const offer = (k, cta = 'Check price and availability', cls = '', chip = '') => { const l = byKey[k];
+const offer = (k, cta = 'Check price', cls = '', chip = '') => { const l = byKey[k];
   const pic = HAS(k) ? `<img class="oph" src="img/o-${k}.jpg" width="400" height="400" loading="lazy" alt="${esc(l.title)}">` : `<div class="oph ph0" role="img" aria-label="Private transfer"><svg viewBox="0 0 64 40" width="56" aria-hidden="true"><path d="M6 28v-7l6-10c1-2 3-3 5-3h26c2 0 4 1 5 3l8 10v7h-5a6 6 0 0 1-12 0H27a6 6 0 0 1-12 0z" fill="currentColor" opacity=".9"/><circle cx="21" cy="30" r="4" fill="#1c3a63"/><circle cx="49" cy="30" r="4" fill="#1c3a63"/></svg></div>`;
-  return `<article${chip === 'SLU' ? ' id="slu"' : ''} class="offer${l.flag === 'Booked' ? ' hot' : ''}${cls ? ' ' + cls : ''}">${pic}${chip ? `<span class="chip">${chip}</span>` : ''}${l.flag ? `<span class="tag">${l.flag === 'Booked' ? 'Most booked' : 'Popular'}</span>` : ''}<div class="bd"><h3>${esc(l.title)}</h3><p>${esc(BLURB[k])}</p><a class="btn btn-gold" href="${l.url}" target="_blank" rel="sponsored noopener">${cta} →</a><span class="via">Opens GetYourGuide in a new tab</span></div></article>`; };
+  return `<article${chip === 'SLU' ? ' id="slu"' : ''} class="offer${l.flag === 'Booked' ? ' hot' : ''}${cls ? ' ' + cls : ''}">${pic}${chip ? `<span class="chip">${chip}</span>` : ''}${l.flag ? `<span class="tag">${l.flag === 'Booked' ? 'Most booked' : 'Popular'}</span>` : ''}<div class="bd"><h3>${esc(l.title)}</h3><p>${esc(BLURB[k])}</p><a class="btn btn-gold" href="${l.url}" target="_blank" rel="sponsored noopener">${cta} →</a></div></article>`; };
 const DISC = '<p class="disc">Affiliate disclosure: these tours and transfers are sold by our booking partner GetYourGuide. If you book through the buttons on this page we may earn a small commission, and it does not cost you anything extra. Prices, times and cancellation terms are set by the partner, so check them on their page before you pay.</p>';
 const trust = '<ul class="trust"><li>Rated 5.0 on Google</li><li>Check price and availability in one click</li><li>Prefer a direct ride? Message us on WhatsApp</li></ul>';
 const pills = (L, cur) => `<div class="pill">${[['airport-transfers', 'Airport transfers'], ['island-tours', 'Island tours'], ['boat-and-snorkel', 'Boat and snorkel']].map(([s, n]) => `<a href="${L(s)}"${cur === s ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</div>`;
