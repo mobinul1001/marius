@@ -9,3 +9,4 @@ fs.mkdirSync('dist',{recursive:true}); fs.writeFileSync('dist/index.html',html);
 console.log('built', (html.length/1024).toFixed(0)+' KB', 'js', (js.length/1024).toFixed(0)+' KB');
 
 await import('./pages.mjs?'+Date.now());
+fs.cpSync('static','dist',{recursive:true});
