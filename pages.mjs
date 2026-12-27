@@ -481,7 +481,7 @@ affPage({ slug: 'boat-and-snorkel', h1: 'Boat tours and snorkelling', kicker: 'B
     'destinations/sugar-beach': ['Pitons and Soufrière tours you can book online', ['soufriere-guided', 'boat-soufriere', 'gros-piton', 'tet-paul']],
     'destinations/marigot-bay': ['Tours around Marigot Bay', ['marigot-banana', 'anse-cochon', 'day-driver', 'castries-guided']],
   };
-  for (const [p, [t, ks]] of Object.entries(REL)) out[p + '.html'] = out[p + '.html'].replace('</main>', sec(t, ks) + '</main>');
+  for (const [p, [t, ks]] of Object.entries(REL)) out[p + '.html'] = out[p + '.html'].replace('</main>', sec(t, ks).replace(/src="img\//g, 'src="../img/') + '</main>');
   const mark = '<p>We also do airport transfers, hotel and restaurant rides, and custom days. Tell us what you want to see.</p>';
   out['tours.html'] = out['tours.html'].replace(mark, mark + `<div class="rel">${grid4(['day-driver', 'uvf-oneway', 'resort-villa', 'food-tour'])}</div>`);
 }
