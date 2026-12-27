@@ -194,6 +194,15 @@ form.q input,form.q select,form.q textarea{background:rgba(255,255,255,.07);bord
 .cards:has(> :nth-child(3):last-child):not(:has(> :nth-child(4))){grid-template-columns:repeat(3,1fr)}
 @media(max-width:1000px){.cards:has(> :nth-child(4):last-child){grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.cards:has(> :nth-child(3):last-child),.cards:has(> :nth-child(4):last-child){grid-template-columns:1fr!important}}
+.offers.g3,.offers.g2{grid-template-columns:repeat(2,1fr)!important;gap:14px}
+.offer{display:grid;grid-template-columns:116px 1fr;gap:0 14px;align-items:start;padding:14px;justify-content:stretch}
+.offer .oph{width:116px;height:116px;aspect-ratio:1/1;margin:0;border-radius:12px;object-fit:cover;display:block}
+.offer .bd h3{font-size:1rem;line-height:1.25;margin:0 0 4px}.offer .bd p{font-size:.84rem;margin:0 0 8px}
+.offer .btn{width:auto;padding:9px 16px;font-size:.86rem}.offer .via{text-align:left;margin-top:5px;font-size:.72rem}
+.offer .chip{top:20px;left:20px;right:auto;font-size:.66rem;padding:3px 8px}
+.offer.fill{grid-template-columns:1fr;align-content:center}.offer.fill .btn{width:auto}
+@media(max-width:760px){.offers.g3,.offers.g2{grid-template-columns:1fr!important}}
+@media(max-width:420px){.offer{grid-template-columns:92px 1fr}.offer .oph{width:92px;height:92px}}
 .gnote{font-size:.86rem;color:var(--mut);margin:12px 2px 0}
 .card img.ph{object-fit:cover;background:#12304d}
 .heroart img{width:100%;height:100%;object-fit:cover;display:block}
@@ -338,7 +347,8 @@ const BLURB = {
   'anse-cochon': 'Snorkel in the Anse Cochon marine reserve, one of the island’s best known reef spots.',
 };
 const offer = (k, cta = 'Check price and availability', cls = '', chip = '') => { const l = byKey[k];
-  return `<article${chip === 'SLU' ? ' id="slu"' : ''} class="offer${l.flag === 'Booked' ? ' hot' : ''}${cls ? ' ' + cls : ''}">${chip ? `<span class="chip">${chip}</span>` : ''}${l.flag ? `<span class="tag">${l.flag === 'Booked' ? 'Most booked' : 'Popular'}</span>` : ''}<div>${HAS(k) ? `<img class="oph" src="img/o-${k}.jpg" width="720" height="450" loading="lazy" alt="${esc(l.title)}">` : `<div class="oph ph0" role="img" aria-label="Private transfer"><svg viewBox="0 0 64 40" width="72" aria-hidden="true"><path d="M6 28v-7l6-10c1-2 3-3 5-3h26c2 0 4 1 5 3l8 10v7h-5a6 6 0 0 1-12 0H27a6 6 0 0 1-12 0z" fill="currentColor" opacity=".9"/><circle cx="21" cy="30" r="4" fill="#1c3a63"/><circle cx="49" cy="30" r="4" fill="#1c3a63"/></svg></div>`}<h3>${esc(l.title)}</h3><p>${esc(BLURB[k])}</p></div><div><a class="btn btn-gold" href="${l.url}" target="_blank" rel="sponsored noopener">${cta} →</a><span class="via">Opens GetYourGuide in a new tab</span></div></article>`; };
+  const pic = HAS(k) ? `<img class="oph" src="img/o-${k}.jpg" width="400" height="400" loading="lazy" alt="${esc(l.title)}">` : `<div class="oph ph0" role="img" aria-label="Private transfer"><svg viewBox="0 0 64 40" width="56" aria-hidden="true"><path d="M6 28v-7l6-10c1-2 3-3 5-3h26c2 0 4 1 5 3l8 10v7h-5a6 6 0 0 1-12 0H27a6 6 0 0 1-12 0z" fill="currentColor" opacity=".9"/><circle cx="21" cy="30" r="4" fill="#1c3a63"/><circle cx="49" cy="30" r="4" fill="#1c3a63"/></svg></div>`;
+  return `<article${chip === 'SLU' ? ' id="slu"' : ''} class="offer${l.flag === 'Booked' ? ' hot' : ''}${cls ? ' ' + cls : ''}">${pic}${chip ? `<span class="chip">${chip}</span>` : ''}${l.flag ? `<span class="tag">${l.flag === 'Booked' ? 'Most booked' : 'Popular'}</span>` : ''}<div class="bd"><h3>${esc(l.title)}</h3><p>${esc(BLURB[k])}</p><a class="btn btn-gold" href="${l.url}" target="_blank" rel="sponsored noopener">${cta} →</a><span class="via">Opens GetYourGuide in a new tab</span></div></article>`; };
 const DISC = '<p class="disc">Affiliate disclosure: these tours and transfers are sold by our booking partner GetYourGuide. If you book through the buttons on this page we may earn a small commission, and it does not cost you anything extra. Prices, times and cancellation terms are set by the partner, so check them on their page before you pay.</p>';
 const trust = '<ul class="trust"><li>Rated 5.0 on Google</li><li>Check price and availability in one click</li><li>Prefer a direct ride? Message us on WhatsApp</li></ul>';
 const pills = (L, cur) => `<div class="pill">${[['airport-transfers', 'Airport transfers'], ['island-tours', 'Island tours'], ['boat-and-snorkel', 'Boat and snorkel']].map(([s, n]) => `<a href="${L(s)}"${cur === s ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</div>`;
@@ -348,7 +358,7 @@ const affPage = ({ slug, h1, kicker, title, desc, lead, heroArt, photo, keys, to
   out[slug + '.html'] = layout({
     path: slug, depth: 0, title, desc, h1, kicker, lead, crumbs: [['Home', L('')], [h1, '']], cta: ctaFor(msg), current: slug, heroArt, photo, compact: true,
     schema: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, url: SITE + '/' + slug, description: desc, mainEntity: { '@type': 'ItemList', itemListElement: all.map((k, i) => ({ '@type': 'ListItem', position: i + 1, name: byKey[k].title })) } }],
-    bodyHtml: `<div class="wrap tight">${top ? `<div class="aps">${top.map(grp).join('')}</div>` : ''}${top && keys.length ? `<div class="sechead" style="margin-top:30px"><small>More options</small><h2>${esc(moreTitle)}</h2></div>` : ''}${keys.length ? `<div class="offers ${grid}">${keys.map((k, i) => offer(k, undefined, i === 0 ? span : '', chips[k] || '')).join('')}${fill ? `<a class="offer fill ${fill}" href="${L('contact')}"><div><h3>Want a day planned around you?</h3><p>Tell us where you want to go and when. We will plan the route with you.</p></div><div><span class="btn btn-ghost">Contact us →</span></div></a>` : ''}</div>` : ''}${DISC}</div>`,
+    bodyHtml: `<div class="wrap tight">${top ? `<div class="aps">${top.map(grp).join('')}</div>` : ''}${top && keys.length ? `<div class="sechead" style="margin-top:30px"><small>More options</small><h2>${esc(moreTitle)}</h2></div>` : ''}${keys.length ? `<div class="offers ${grid}">${keys.map((k, i) => offer(k, undefined, i === 0 ? span : '', chips[k] || '')).join('')}${fill ? `<a class="offer fill" href="${L('contact')}"><div class="bd"><h3>Want a day planned around you?</h3><p>Tell us where you want to go and when. We will plan the route with you.</p><span class="btn btn-ghost">Contact us →</span></div></a>` : ''}</div>` : ''}${DISC}</div>`,
   });
 };
 affPage({ slug: 'airport-transfers', h1: 'Airport transfers in Saint Lucia', kicker: 'Book online · Both airports', title: 'Saint Lucia Airport Transfers: Hewanorra (UVF) and George F. L. Charles (SLU)',
@@ -360,12 +370,12 @@ affPage({ slug: 'cruise-port-tours', h1: 'Cruise port tours and transfers', kick
   desc: 'Book a Saint Lucia cruise port tour or private shore excursion from Castries. Half-day and private island tours for cruise passengers. Check price and availability online.',
   lead: 'Most ships call at Castries. Pick a tour that fits your time in port, and check its length against your all-aboard time before you book.', heroArt: 'daytrips', photo: 'cruise',
   keys: ['cruisers', 'castries-guided', 'island-dream', 'pigeon-point', 'pigeon-relaxer', 'heritage', 'luxury-island', 'day-driver', 'sulphur-springs'],
-  span: 'span-t', msg: 'Hi, I would like a quote for a cruise port tour in Saint Lucia.', band: '' });
+  fill: 'fill', msg: 'Hi, I would like a quote for a cruise port tour in Saint Lucia.', band: '' });
 affPage({ slug: 'island-tours', h1: 'Island tours in Saint Lucia', kicker: 'Book online · Private and guided', title: 'Saint Lucia Island Tours: Soufrière, Sulphur Springs and Private Day Tours',
   desc: 'Book Saint Lucia island tours online: a private day tour with a driver, a guided Soufrière tour, the Sulphur Springs drive-in volcano, and a private tour for cruise passengers.',
   lead: 'The Pitons, the drive-in volcano and a day planned around you. Pick a tour and check the price and availability.', heroArt: 'tours', photo: 'island',
   keys: ['day-driver', 'cruisers', 'soufriere-guided', 'sulphur-springs', 'marigot-banana', 'chocolate', 'gros-piton', 'tet-paul', 'food-tour', 'food-tasting', 'birdwatching', 'horse', 'zipline'],
-  span: 'span-d span-t', fill: 'fill-d', msg: 'Hi, I would like to plan a tour in Saint Lucia.', band: 'Want a custom day with Marius?' });
+  fill: 'fill', msg: 'Hi, I would like to plan a tour in Saint Lucia.', band: 'Want a custom day with Marius?' });
 affPage({ slug: 'boat-and-snorkel', h1: 'Boat tours and snorkelling', kicker: 'Book online · On the water', title: 'Saint Lucia Boat Tours and Snorkelling: Soufrière and Anse Cochon',
   desc: 'Book a private boat tour to Soufrière or a snorkelling tour of the Anse Cochon marine reserve in Saint Lucia. Check price and availability online.',
   lead: 'See the Pitons from the sea and swim over the reef. Pick a boat or snorkel trip and check availability.', heroArt: 'daytrips', photo: 'boat',
