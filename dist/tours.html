@@ -161,6 +161,27 @@ form.q input,form.q select,form.q textarea{background:rgba(255,255,255,.07);bord
 @media(max-width:900px){.foot .g{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.foot .g{grid-template-columns:1fr}}
 html{background:#04101d}
+
+/* OPTION 2 cards: 4:3 photo on top, 2-line text, 3 per row */
+.offers.g3{grid-template-columns:repeat(3,1fr)!important;gap:18px}.offers.g2{grid-template-columns:repeat(2,1fr)!important;gap:18px}
+.offer{display:flex;flex-direction:column;padding:0;overflow:hidden;gap:0;align-items:stretch;justify-content:flex-start}
+.offer .oph{width:100%;height:auto;aspect-ratio:4/3;margin:0;border-radius:0;border:0;box-shadow:none}
+.offer .bd{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
+.offer .bd h3{font-size:1.02rem}.offer .bd p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.offer .btn{margin-top:auto;width:100%;justify-content:center}
+.offer .tag{top:10px;left:10px}.offer .chip{top:10px;right:10px;left:auto}
+.offer.fill{padding:22px;justify-content:center}.offer.fill .bd{padding:0;flex:0}.offer.fill .btn{width:100%}
+.fill-t{display:none}
+@media(max-width:1000px){.offers.g3{grid-template-columns:repeat(2,1fr)!important}.fill-t{display:flex}}
+@media(max-width:640px){.offers.g3,.offers.g2{grid-template-columns:1fr!important}.fill-t{display:none}}
+.shop{display:grid;grid-template-columns:250px 1fr;gap:26px;align-items:start}
+.flt{position:sticky;top:84px;background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:18px}
+.flt h2{font-size:1.05rem;margin:0 0 12px}.flt fieldset{border:0;margin:0 0 16px;padding:0}.flt legend{font-weight:800;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;padding:0}
+.flt label{display:flex;gap:8px;align-items:center;font-size:.9rem;margin:6px 0;cursor:pointer}.flt input[type=search]{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--txt);margin-bottom:14px;font:inherit}
+.flt button{background:none;border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:7px 14px;cursor:pointer;font:inherit;font-size:.85rem}
+.shopbar{display:flex;justify-content:space-between;align-items:center;margin:0 0 14px;color:var(--mut);font-size:.92rem}
+.noresult{display:none;padding:26px;text-align:center;color:var(--mut)}
+@media(max-width:900px){.shop{grid-template-columns:1fr}.flt{position:static}}
 .gnote{font-size:.86rem;color:var(--mut);margin:12px 2px 0}
 .card img.ph{object-fit:cover;background:#12304d}
 .heroart img{width:100%;height:100%;object-fit:cover;display:block}
@@ -225,7 +246,7 @@ html{background:#04101d}
   </div>
 </section>
 <footer class="foot"><div class="g"><div class="fb"><div class="fl">Marius Taxi and Tours</div><p>Taxi service in Castries, Saint Lucia. Airport transfers, island tours and day trips with a local driver.</p><a class="fph" href="tel:+17584614616">Call +1 758 461 4616</a><a class="fph" href="https://wa.me/17584614616?text=Hi%2C%20I%20would%20like%20a%20quote%20for%20a%20ride%20in%20Saint%20Lucia." target="_blank" rel="noopener">WhatsApp +1 758 461 4616</a><p class="frate"><span aria-hidden="true">★★★★★</span> 5.0 · 62 Google reviews</p></div>
-<div><h3>Book online</h3><a href="airport-transfers">Airport transfers</a><a href="cruise-port-tours">Cruise tours</a><a href="island-tours">Island tours</a><a href="boat-and-snorkel">Boat and snorkel</a></div>
+<div><h3>Book online</h3><a href="airport-transfers">Airport transfers</a><a href="cruise-port-tours">Cruise tours</a><a href="island-tours">Island tours</a><a href="boat-and-snorkel">Boat and snorkel</a><a href="all-tours">All tours (filter)</a></div>
 <div><h3>Explore</h3><a href="./">Home</a><a href="about">About</a><a href="tours">Tours</a><a href="tours/north-island-castries-and-rodney-bay">North island tour</a><a href="contact">Contact</a></div>
 <div><h3>Destinations</h3><a href="destinations/toraille-waterfall">Toraille Waterfall</a><a href="destinations/pigeon-island">Pigeon Island</a><a href="destinations/sugar-beach">Sugar Beach</a><a href="destinations/marigot-bay">Marigot Bay</a></div></div>
 <div class="fbot"><span>© 2026 Marius Taxi and Tours · Castries, Saint Lucia</span><span>Website by <a href="https://whitelabelwebsitedevelopment.com/" target="_blank" rel="noopener">White Label Website Development</a></span></div></footer>
