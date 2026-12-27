@@ -137,7 +137,7 @@ form.q input,form.q select,form.q textarea{font:inherit;padding:12px 14px;border
 .mnav{position:fixed;left:12px;right:12px;top:66px;z-index:19;display:none;flex-direction:column;gap:2px;padding:10px;border-radius:20px;background:#0a1f33;box-shadow:0 24px 60px rgba(0,0,0,.45)}.mnav.open{display:flex}
 .mnav a{padding:14px;border-radius:12px;font-weight:700;font-size:1.05rem;text-decoration:none;color:#fff}.mnav a:hover{background:rgba(255,255,255,.1)}.mnav .btn{margin-top:6px;justify-content:center;text-align:center;color:var(--ink)}
 @media(max-width:860px){.links{display:none}.menu-btn{display:grid}.nav .btn{margin-left:auto}.nav{gap:12px}.hero .cta .btn{width:100%;justify-content:center}.band .cta .btn{width:100%;justify-content:center}.card .ph{height:120px}.foot a{padding:8px 0}.wrap{padding-top:34px;padding-bottom:34px}}
-@media(max-width:560px){.nav>.btn{display:none}.menu-btn{margin-left:auto}.brand span{white-space:nowrap;font-size:1.05rem}.facts{margin-top:-24px}form.q input,form.q select,form.q textarea{font-size:16px}}.two{grid-template-columns:1fr}.foot .g{grid-template-columns:1fr}}
+@media(max-width:560px){.nav>.btn{display:none}.menu-btn{margin-left:auto}.brand span{white-space:nowrap;font-size:1.05rem}.facts{margin-top:-24px}form.q input,form.q select,form.q textarea{font-size:16px}}.two{grid-template-columns:1fr}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 `;
 
@@ -203,6 +203,18 @@ form.q input,form.q select,form.q textarea{background:rgba(255,255,255,.07);bord
 .offer.fill{grid-template-columns:1fr;align-content:center}.offer.fill .btn{width:auto}
 @media(max-width:760px){.offers.g3,.offers.g2{grid-template-columns:1fr!important}}
 @media(max-width:420px){.offer{grid-template-columns:104px 1fr;gap:0 12px}.offer .oph{width:104px;height:104px}}
+.foot{padding:46px var(--pad) 0;background:linear-gradient(180deg,#061a2e,#04101d);border-top:1px solid var(--line);margin-top:30px}
+.foot .g{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px}
+.foot h3{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 14px;font-family:inherit;font-weight:800}
+.foot a{display:block;padding:5px 0;opacity:.82;font-size:.95rem}.foot a:hover{opacity:1;color:var(--gold);text-decoration:none}
+.foot .fl{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:700;color:#fff;margin-bottom:10px}
+.foot .fb p{opacity:.78;font-size:.93rem;max-width:36ch;margin:0 0 14px}
+.foot a.fph{display:inline-block;margin:0 8px 8px 0;padding:9px 16px;border:1px solid var(--line);border-radius:999px;opacity:1;font-weight:700;font-size:.88rem;color:#fff}.foot a.fph:hover{border-color:var(--gold)}
+.foot .frate{color:var(--gold);font-weight:700;font-size:.9rem!important;opacity:1!important;margin-top:8px!important}
+.foot .fbot{max-width:1180px;margin:34px auto 0;padding:18px 0 22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:.82rem;opacity:.7}.foot .fbot a{display:inline;padding:0;text-decoration:underline;font-size:inherit}
+@media(max-width:900px){.foot .g{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.foot .g{grid-template-columns:1fr}}
+html{background:#04101d}
 .gnote{font-size:.86rem;color:var(--mut);margin:12px 2px 0}
 .card img.ph{object-fit:cover;background:#12304d}
 .heroart img{width:100%;height:100%;object-fit:cover;display:block}
@@ -247,11 +259,12 @@ ${STAY22}${CLARITY}<style>${CSS}${MODERN}${LEAD_CSS}</style></head><body>
 ${factsHtml}
 <main>${bodyHtml.replace(/<div class="wrap[^"]*"(?: style="[^"]*")?>\s*<\/div>/g, '')}</main>
 ${leadHtml(path || 'home')}
-<footer class="foot"><div class="g"><div><h3>${BRAND}</h3><p style="opacity:.85">Taxi service in Castries, Saint Lucia. Airport transfers, island tours and day trips with a local driver.</p><p style="margin-top:10px"><a href="tel:+${WA}">Call ${PHONE}</a><a href="${wa('Hi, I would like a quote for a ride in Saint Lucia.')}" target="_blank" rel="noopener">WhatsApp ${PHONE}</a></p></div>
-<div><h3>Explore</h3><a href="${L('')}">Home</a><a href="${L('about')}">About</a><a href="${L('tours')}">Tours</a><a href="${L('tours/' + tour.slug)}">North island tour</a><a href="${L('airport-transfers')}">Airport transfers</a><a href="${L('cruise-port-tours')}">Cruise tours</a><a href="${L('island-tours')}">Island tours</a><a href="${L('boat-and-snorkel')}">Boat and snorkel</a><a href="${L('contact')}">Contact</a></div>
+<footer class="foot"><div class="g"><div class="fb"><div class="fl">${BRAND}</div><p>Taxi service in Castries, Saint Lucia. Airport transfers, island tours and day trips with a local driver.</p><a class="fph" href="tel:+${WA}">Call ${PHONE}</a><a class="fph" href="${wa('Hi, I would like a quote for a ride in Saint Lucia.')}" target="_blank" rel="noopener">WhatsApp ${PHONE}</a><p class="frate"><span aria-hidden="true">★★★★★</span> 5.0 · 62 Google reviews</p></div>
+<div><h3>Book online</h3><a href="${L('airport-transfers')}">Airport transfers</a><a href="${L('cruise-port-tours')}">Cruise tours</a><a href="${L('island-tours')}">Island tours</a><a href="${L('boat-and-snorkel')}">Boat and snorkel</a></div>
+<div><h3>Explore</h3><a href="${L('')}">Home</a><a href="${L('about')}">About</a><a href="${L('tours')}">Tours</a><a href="${L('tours/' + tour.slug)}">North island tour</a><a href="${L('contact')}">Contact</a></div>
 <div><h3>Destinations</h3>${dests.map(d => `<a href="${L('destinations/' + d.slug)}">${esc(d.name)}</a>`).join('')}</div></div>
-<small>© ${new Date().getFullYear()} ${BRAND} · Castries, Saint Lucia · Website by <a href="https://whitelabelwebsitedevelopment.com/" target="_blank" rel="noopener" style="display:inline;text-decoration:underline">White Label Website Development</a></small></footer>
-<a class="fab" href="${wa('Hi, I would like a quote for a ride in Saint Lucia.')}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${waIcon}</a>
+<div class="fbot"><span>© ${new Date().getFullYear()} ${BRAND} · Castries, Saint Lucia</span><span>Website by <a href="https://whitelabelwebsitedevelopment.com/" target="_blank" rel="noopener">White Label Website Development</a></span></div></footer>
+
 <script>${LEAD_JS}</script>
 <script>(function(){var r=document.querySelectorAll('.wrap,.offer,.card');if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;r.forEach(function(e){e.classList.add('rv')});var o=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target)}})},{threshold:.08,rootMargin:'0px 0px -4% 0px'});r.forEach(function(e){o.observe(e)})})();</script>
 <script>(function(){var b=document.querySelector('.menu-btn'),n=document.getElementById('mnav');if(!b||!n)return;function s(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')}b.addEventListener('click',function(){s(!n.classList.contains('open'))});n.addEventListener('click',function(e){if(e.target.closest('a'))s(false)});addEventListener('keydown',function(e){if(e.key==='Escape')s(false)});addEventListener('scroll',function(){if(n.classList.contains('open'))s(false)},{passive:true})})();</script>
@@ -358,7 +371,7 @@ const affPage = ({ slug, h1, kicker, title, desc, lead, heroArt, photo, keys, to
   out[slug + '.html'] = layout({
     path: slug, depth: 0, title, desc, h1, kicker, lead, crumbs: [['Home', L('')], [h1, '']], cta: ctaFor(msg), current: slug, heroArt, photo, compact: true,
     schema: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, url: SITE + '/' + slug, description: desc, mainEntity: { '@type': 'ItemList', itemListElement: all.map((k, i) => ({ '@type': 'ListItem', position: i + 1, name: byKey[k].title })) } }],
-    bodyHtml: `<div class="wrap tight">${top ? `<div class="aps">${top.map(grp).join('')}</div>` : ''}${top && keys.length ? `<div class="sechead" style="margin-top:30px"><small>More options</small><h2>${esc(moreTitle)}</h2></div>` : ''}${keys.length ? `<div class="offers ${grid}">${keys.map((k, i) => offer(k, undefined, i === 0 ? span : '', chips[k] || '')).join('')}${fill ? `<a class="offer fill" href="${L('contact')}"><div class="bd"><h3>Want a day planned around you?</h3><p>Tell us where you want to go and when. We will plan the route with you.</p><span class="btn btn-ghost">Contact us →</span></div></a>` : ''}</div>` : ''}${DISC}</div>`,
+    bodyHtml: `<div class="wrap tight">${top ? `<div class="aps">${top.map(grp).join('')}</div>` : ''}${top && keys.length ? `<div class="sechead" style="margin-top:30px"><small>More options</small><h2>${esc(moreTitle)}</h2></div>` : ''}${keys.length ? `<div class="offers ${grid}">${keys.map((k, i) => offer(k, undefined, i === 0 ? span : '', chips[k] || '')).join('')}${fill ? `<a class="offer fill" href="${L('contact')}"><div class="bd"><h3>Want a day planned around you?</h3><p>Tell us where you want to go and when. We will plan the route with you.</p><span class="btn btn-ghost">Contact us →</span></div></a>` : ''}</div>` : ''}</div>`,
   });
 };
 affPage({ slug: 'airport-transfers', h1: 'Airport transfers in Saint Lucia', kicker: 'Book online · Both airports', title: 'Saint Lucia Airport Transfers: Hewanorra (UVF) and George F. L. Charles (SLU)',
