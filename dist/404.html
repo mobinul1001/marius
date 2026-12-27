@@ -182,6 +182,24 @@ html{background:#04101d}
 .shopbar{display:flex;justify-content:space-between;align-items:center;margin:0 0 14px;color:var(--mut);font-size:.92rem}
 .noresult{display:none;padding:26px;text-align:center;color:var(--mut)}
 @media(max-width:900px){.shop{grid-template-columns:1fr}.flt{position:static}}
+
+.shop .offers.g3{grid-template-columns:repeat(3,1fr)!important}
+@media(max-width:1000px){.shop .offers.g3{grid-template-columns:repeat(2,1fr)!important}}@media(max-width:640px){.shop .offers.g3{grid-template-columns:1fr!important}}
+.hotels{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.hotel{background:var(--glass);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.hotel .hph{aspect-ratio:16/7;display:flex;align-items:flex-end;padding:12px 14px;background:linear-gradient(135deg,#1c3a63,#2a6f86);position:relative}
+.hotel .hph small{background:rgba(7,24,42,.7);color:#fff;font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:999px}
+.hotel .hph .hm{position:absolute;top:10px;right:10px;background:var(--gold);color:var(--ink);font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.hotel .bd{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1;gap:10px}.hotel h3{font-size:1.02rem;line-height:1.3;margin:0}
+.hotel .tg{display:flex;flex-wrap:wrap;gap:6px}.hotel .tg span{font-size:.72rem;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--mut)}
+.hotel .bk{display:flex;flex-direction:column;gap:8px;margin-top:auto}.hotel .bk .btn{width:100%;justify-content:center;padding:9px 14px;font-size:.86rem}
+.areas{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:0 0 28px}
+.areas button{text-align:left;background:var(--glass);border:1px solid var(--line);color:var(--txt);border-radius:16px;padding:16px;cursor:pointer;font:inherit}
+.areas button:hover,.areas button[aria-pressed=true]{border-color:rgba(255,197,61,.7)}.areas b{display:block;margin-bottom:6px}.areas span{font-size:.82rem;color:var(--mut);display:block;margin-bottom:8px}.areas em{font-style:normal;color:var(--gold);font-size:.82rem;font-weight:700}
+.mtabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.mtabs button{background:none;border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:8px 16px;cursor:pointer;font:inherit;font-size:.88rem}.mtabs button[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.mapbox iframe{width:100%;height:428px;border:1px solid var(--line);border-radius:18px;background:#0a1f33}
+@media(max-width:1100px){.hotels{grid-template-columns:repeat(2,1fr)}.areas{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.hotels,.areas{grid-template-columns:1fr}}
 .gnote{font-size:.86rem;color:var(--mut);margin:12px 2px 0}
 .card img.ph{object-fit:cover;background:#12304d}
 .heroart img{width:100%;height:100%;object-fit:cover;display:block}
@@ -213,8 +231,8 @@ html{background:#04101d}
 @media(max-width:860px){.devlead .dl-in{grid-template-columns:1fr}.devlead .r2{grid-template-columns:1fr}.devlead button{width:100%;justify-content:center}}
 .devlead{padding-bottom:calc(clamp(44px,7vw,84px) + env(safe-area-inset-bottom,0px))}
 </style></head><body>
-<header class="nav"><a class="brand" href="./" aria-label="Marius Taxi and Tours home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 24 12 7l5 9 3-5 9 13z" fill="#ffc53d"/><path d="M12 7l5 9-4 8H3z" fill="#fff" opacity=".9"/></svg><span>Marius Taxi and Tours</span></a><nav class="links" aria-label="Primary"><a href="airport-transfers">Airport transfers</a><a href="cruise-port-tours">Cruise tours</a><a href="island-tours">Island tours</a><a href="boat-and-snorkel">Boat &amp; snorkel</a><a href="tours">Tours</a><a href="about">About</a><a href="contact">Contact</a></nav><a class="btn btn-gold" href="airport-transfers">Book a ride</a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></header>
-<nav class="mnav" id="mnav" aria-label="Menu"><a href="airport-transfers">Airport transfers</a><a href="cruise-port-tours">Cruise tours</a><a href="island-tours">Island tours</a><a href="boat-and-snorkel">Boat &amp; snorkel</a><a href="tours">Tours</a><a href="about">About</a><a href="contact">Contact</a><a class="btn btn-gold" href="airport-transfers">Book a ride</a></nav>
+<header class="nav"><a class="brand" href="./" aria-label="Marius Taxi and Tours home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 24 12 7l5 9 3-5 9 13z" fill="#ffc53d"/><path d="M12 7l5 9-4 8H3z" fill="#fff" opacity=".9"/></svg><span>Marius Taxi and Tours</span></a><nav class="links" aria-label="Primary"><a href="airport-transfers">Airport transfers</a><a href="cruise-port-tours">Cruise tours</a><a href="island-tours">Island tours</a><a href="boat-and-snorkel">Boat &amp; snorkel</a><a href="tours">Tours</a><a href="where-to-stay">Where to stay</a></nav><a class="btn btn-gold" href="airport-transfers">Book a ride</a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></header>
+<nav class="mnav" id="mnav" aria-label="Menu"><a href="airport-transfers">Airport transfers</a><a href="cruise-port-tours">Cruise tours</a><a href="island-tours">Island tours</a><a href="boat-and-snorkel">Boat &amp; snorkel</a><a href="tours">Tours</a><a href="where-to-stay">Where to stay</a><a class="btn btn-gold" href="airport-transfers">Book a ride</a></nav>
 <section class="hero"><div class="heroart"><img src="img/h-e404.jpg" alt="" fetchpriority="high" style="object-position:50% 40%"></div><div class="in"><p class="crumbs"><a href="./">Home</a> / Not found</p><p class="kick">Error 404</p><h1>Page not found</h1><p class="lead">That page does not exist or has moved. Try one of the links below, or message us on WhatsApp.</p><div class="cta"></div><p class="rate"><span class="stars" aria-hidden="true">★★★★★</span> <b>5.0</b> · 62 Google reviews</p></div></section>
 
 <main><div class="wrap"><div class="cards"><a class="card" href="tours"><img class="ph" src="img/t-tours.jpg" width="640" height="400" loading="lazy" alt=""><div><small>Tours</small><h3>See our tours</h3><p>Day trips and private tours across Saint Lucia.</p></div></a><a class="card" href="contact"><img class="ph" src="img/t-daytrips.jpg" width="640" height="400" loading="lazy" alt=""><div><small>Contact</small><h3>Talk to us</h3><p>Call or message us on WhatsApp.</p></div></a></div></div></main>
@@ -243,7 +261,7 @@ html{background:#04101d}
   </div>
 </section>
 <footer class="foot"><div class="g"><div class="fb"><div class="fl">Marius Taxi and Tours</div><p>Taxi service in Castries, Saint Lucia. Airport transfers, island tours and day trips with a local driver.</p><a class="fph" href="tel:+17584614616">Call +1 758 461 4616</a><a class="fph" href="https://wa.me/17584614616?text=Hi%2C%20I%20would%20like%20a%20quote%20for%20a%20ride%20in%20Saint%20Lucia." target="_blank" rel="noopener">WhatsApp +1 758 461 4616</a><p class="frate"><span aria-hidden="true">★★★★★</span> 5.0 · 62 Google reviews</p></div>
-<div><h3>Book online</h3><a href="airport-transfers">Airport transfers</a><a href="cruise-port-tours">Cruise tours</a><a href="island-tours">Island tours</a><a href="boat-and-snorkel">Boat and snorkel</a><a href="all-tours">All tours (filter)</a></div>
+<div><h3>Book online</h3><a href="airport-transfers">Airport transfers</a><a href="cruise-port-tours">Cruise tours</a><a href="island-tours">Island tours</a><a href="boat-and-snorkel">Boat and snorkel</a><a href="all-tours">All tours (filter)</a><a href="where-to-stay">Where to stay</a></div>
 <div><h3>Explore</h3><a href="./">Home</a><a href="about">About</a><a href="tours">Tours</a><a href="tours/north-island-castries-and-rodney-bay">North island tour</a><a href="contact">Contact</a></div>
 <div><h3>Destinations</h3><a href="destinations/toraille-waterfall">Toraille Waterfall</a><a href="destinations/pigeon-island">Pigeon Island</a><a href="destinations/sugar-beach">Sugar Beach</a><a href="destinations/marigot-bay">Marigot Bay</a></div></div>
 <div class="fbot"><span>© 2026 Marius Taxi and Tours · Castries, Saint Lucia</span><span>Website by <a href="https://whitelabelwebsitedevelopment.com/" target="_blank" rel="noopener">White Label Website Development</a></span></div></footer>

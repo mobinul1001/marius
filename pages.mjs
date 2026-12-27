@@ -1,3 +1,4 @@
+import { HOTELS, AREAS, MAPS } from './stay.mjs';
 import fs from 'fs';
 import { art } from './art.mjs';
 import { LEAD_CSS, leadHtml, LEAD_JS } from './lead.mjs';
@@ -236,6 +237,24 @@ html{background:#04101d}
 .shopbar{display:flex;justify-content:space-between;align-items:center;margin:0 0 14px;color:var(--mut);font-size:.92rem}
 .noresult{display:none;padding:26px;text-align:center;color:var(--mut)}
 @media(max-width:900px){.shop{grid-template-columns:1fr}.flt{position:static}}
+
+.shop .offers.g3{grid-template-columns:repeat(3,1fr)!important}
+@media(max-width:1000px){.shop .offers.g3{grid-template-columns:repeat(2,1fr)!important}}@media(max-width:640px){.shop .offers.g3{grid-template-columns:1fr!important}}
+.hotels{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.hotel{background:var(--glass);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.hotel .hph{aspect-ratio:16/7;display:flex;align-items:flex-end;padding:12px 14px;background:linear-gradient(135deg,#1c3a63,#2a6f86);position:relative}
+.hotel .hph small{background:rgba(7,24,42,.7);color:#fff;font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:999px}
+.hotel .hph .hm{position:absolute;top:10px;right:10px;background:var(--gold);color:var(--ink);font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.hotel .bd{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1;gap:10px}.hotel h3{font-size:1.02rem;line-height:1.3;margin:0}
+.hotel .tg{display:flex;flex-wrap:wrap;gap:6px}.hotel .tg span{font-size:.72rem;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--mut)}
+.hotel .bk{display:flex;flex-direction:column;gap:8px;margin-top:auto}.hotel .bk .btn{width:100%;justify-content:center;padding:9px 14px;font-size:.86rem}
+.areas{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:0 0 28px}
+.areas button{text-align:left;background:var(--glass);border:1px solid var(--line);color:var(--txt);border-radius:16px;padding:16px;cursor:pointer;font:inherit}
+.areas button:hover,.areas button[aria-pressed=true]{border-color:rgba(255,197,61,.7)}.areas b{display:block;margin-bottom:6px}.areas span{font-size:.82rem;color:var(--mut);display:block;margin-bottom:8px}.areas em{font-style:normal;color:var(--gold);font-size:.82rem;font-weight:700}
+.mtabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.mtabs button{background:none;border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:8px 16px;cursor:pointer;font:inherit;font-size:.88rem}.mtabs button[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.mapbox iframe{width:100%;height:428px;border:1px solid var(--line);border-radius:18px;background:#0a1f33}
+@media(max-width:1100px){.hotels{grid-template-columns:repeat(2,1fr)}.areas{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.hotels,.areas{grid-template-columns:1fr}}
 .gnote{font-size:.86rem;color:var(--mut);margin:12px 2px 0}
 .card img.ph{object-fit:cover;background:#12304d}
 .heroart img{width:100%;height:100%;object-fit:cover;display:block}
@@ -261,7 +280,7 @@ function layout({ path, depth, title, desc, h1, kicker, lead, crumbs, factsHtml 
   const url = SITE + (path ? '/' + path : '/');
   const crumbHtml = crumbs.map((c, i) => i < crumbs.length - 1 ? `<a href="${c[1]}">${esc(c[0])}</a>` : esc(c[0])).join(' / ');
   const bc = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c[0], item: i === 0 ? SITE + '/' : (i === crumbs.length - 1 ? url : SITE + '/tours') })).map(x => { if (!x.item) delete x.item; return x; }) };
-  const nav = [['airport-transfers', 'Airport transfers'], ['cruise-port-tours', 'Cruise tours'], ['island-tours', 'Island tours'], ['boat-and-snorkel', 'Boat & snorkel'], ['tours', 'Tours'], ['about', 'About'], ['contact', 'Contact']].map(([p, n]) => `<a href="${L(p)}"${current === p ? ' aria-current="page"' : ''}>${n.replace('&', '&amp;')}</a>`).join('');
+  const nav = [['airport-transfers', 'Airport transfers'], ['cruise-port-tours', 'Cruise tours'], ['island-tours', 'Island tours'], ['boat-and-snorkel', 'Boat & snorkel'], ['tours', 'Tours'], ['where-to-stay', 'Where to stay']].map(([p, n]) => `<a href="${L(p)}"${current === p ? ' aria-current="page"' : ''}>${n.replace('&', '&amp;')}</a>`).join('');
   const home = L('') + '#';
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -281,7 +300,7 @@ ${factsHtml}
 <main>${bodyHtml.replace(/<div class="wrap[^"]*"(?: style="[^"]*")?>\s*<\/div>/g, '')}</main>
 ${leadHtml(path || 'home')}
 <footer class="foot"><div class="g"><div class="fb"><div class="fl">${BRAND}</div><p>Taxi service in Castries, Saint Lucia. Airport transfers, island tours and day trips with a local driver.</p><a class="fph" href="tel:+${WA}">Call ${PHONE}</a><a class="fph" href="${wa('Hi, I would like a quote for a ride in Saint Lucia.')}" target="_blank" rel="noopener">WhatsApp ${PHONE}</a><p class="frate"><span aria-hidden="true">★★★★★</span> 5.0 · 62 Google reviews</p></div>
-<div><h3>Book online</h3><a href="${L('airport-transfers')}">Airport transfers</a><a href="${L('cruise-port-tours')}">Cruise tours</a><a href="${L('island-tours')}">Island tours</a><a href="${L('boat-and-snorkel')}">Boat and snorkel</a><a href="${L('all-tours')}">All tours (filter)</a></div>
+<div><h3>Book online</h3><a href="${L('airport-transfers')}">Airport transfers</a><a href="${L('cruise-port-tours')}">Cruise tours</a><a href="${L('island-tours')}">Island tours</a><a href="${L('boat-and-snorkel')}">Boat and snorkel</a><a href="${L('all-tours')}">All tours (filter)</a><a href="${L('where-to-stay')}">Where to stay</a></div>
 <div><h3>Explore</h3><a href="${L('')}">Home</a><a href="${L('about')}">About</a><a href="${L('tours')}">Tours</a><a href="${L('tours/' + tour.slug)}">North island tour</a><a href="${L('contact')}">Contact</a></div>
 <div><h3>Destinations</h3>${dests.map(d => `<a href="${L('destinations/' + d.slug)}">${esc(d.name)}</a>`).join('')}</div></div>
 <div class="fbot"><span>© ${new Date().getFullYear()} ${BRAND} · Castries, Saint Lucia</span><span>Website by <a href="https://whitelabelwebsitedevelopment.com/" target="_blank" rel="noopener">White Label Website Development</a></span></div></footer>
@@ -389,15 +408,27 @@ const pills = (L, cur) => `<div class="pill">${[['airport-transfers', 'Airport t
 const fillCards = (L, n) => { const c1 = `<a class="offer fill" href="${L('contact')}"><div class="bd"><h3>Want a day planned around you?</h3><p>Tell us where you want to go and when. We will plan the route with you.</p><span class="btn btn-ghost">Contact us →</span></div></a>`;
   const c2 = `<a class="offer fill" href="https://wa.me/17584614616" target="_blank" rel="noopener"><div class="bd"><h3>Prefer a quick chat?</h3><p>Message Marius on WhatsApp and ask anything before you book.</p><span class="btn btn-ghost">WhatsApp us →</span></div></a>`;
   const need = (3 - n % 3) % 3; return need === 0 ? (n % 2 ? c1.replace('class="offer fill"', 'class="offer fill fill-t"') : '') : need === 1 ? c1 : c1 + c2.replace('class="offer fill"', 'class="offer fill fill-d"'); };
+
+const STY = [['Private', /private/], ['Guided', /guided/], ['Half-day', /half[- ]day/], ['Round trip', /round[- ]?trip/], ['One-way', /one[- ]way/], ['Soufrière', /soufri/], ['Cruise passengers', /cruise/], ['Luxury', /luxury|vip/]];
+const tagsOf = (k, chip, type) => { const t = (byKey[k].title + ' ' + BLURB[k]).toLowerCase(), r = [];
+  STY.forEach(([n, re]) => re.test(t) && r.push('sty:' + n)); if (chip) r.push('ap:' + chip); if (type) r.push('type:' + type);
+  if (byKey[k].flag === 'Booked') r.push('pop:Most booked'); else if (byKey[k].flag) r.push('pop:Popular'); return r; };
+const TITLES = { type: 'Type', ap: 'Airport', sty: 'Style', pop: 'Popularity', area: 'Area', book: 'Book on', hm: 'Honeymoon' };
+const sideGroups = (items, order) => order.map(g => { const c = {}; items.forEach(t => t.forEach(x => { if (x.startsWith(g + ':')) c[x.slice(g.length + 1)] = (c[x.slice(g.length + 1)] || 0) + 1; }));
+  const o = Object.entries(c).filter(([, n]) => n < items.length || order.length === 1); return o.length ? `<fieldset><legend>${TITLES[g]}</legend>${o.map(([v, n]) => `<label><input type="checkbox" name="${g}" value="${esc(v)}"> ${esc(v)} <em>${n}</em></label>`).join('')}</fieldset>` : ''; }).join('');
+const SHOPJS = `<script>(function(){var c=[].slice.call(document.querySelectorAll('[data-tags]')),q=document.getElementById('q'),inp=[].slice.call(document.querySelectorAll('.flt input[type=checkbox]'));function f(){var g={},act=false,n=0,s=q?q.value.toLowerCase().trim():'';inp.forEach(function(e){if(e.checked){(g[e.name]=g[e.name]||[]).push(e.name+':'+e.value);act=true}});if(s)act=true;c.forEach(function(e){var t=e.dataset.tags.split('|'),ok=Object.keys(g).every(function(k){return g[k].some(function(x){return t.indexOf(x)>-1})})&&(!s||e.textContent.toLowerCase().indexOf(s)>-1);e.style.display=ok?'':'none';if(ok)n++});document.querySelectorAll('.offer.fill').forEach(function(e){e.style.display=act?'none':''});var ct=document.getElementById('cnt');if(ct)ct.textContent=n+' of '+c.length+' shown';var nr=document.getElementById('nr');if(nr)nr.style.display=n?'none':'block'}inp.forEach(function(e){e.addEventListener('input',f)});if(q)q.addEventListener('input',f);var rs=document.getElementById('rs');if(rs)rs.onclick=function(){if(q)q.value='';inp.forEach(function(e){e.checked=false});f();document.querySelectorAll('.areas button').forEach(function(b){b.setAttribute('aria-pressed','false')})};window.shopF=f;f()})();</script>`;
+const shopWrap = (side, gridHtml) => side ? `<div class="shop"><aside class="flt" aria-label="Filter"><h2>Filter</h2><input type="search" id="q" placeholder="Search" aria-label="Search">${side}<button type="button" id="rs">Clear all</button></aside><div><div class="shopbar"><span id="cnt"></span></div>${gridHtml}<p class="noresult" id="nr">Nothing matches. Clear the filter to see everything.</p></div></div>${SHOPJS}` : gridHtml;
 const grp = g => `<section class="ap"${g.id ? ` id="${g.id}"` : ''}><div class="sechead"><small>${esc(g.kicker)}</small><h2>${esc(g.title)}</h2></div><div class="offers one">${g.keys.map(k => offer(k)).join('')}</div>${g.note ? `<p class="gnote">${esc(g.note)}</p>` : ''}</section>`;
 const affKeys = {}, affChips = {};
 const affPage = ({ slug, h1, kicker, title, desc, lead, heroArt, photo, keys, top = null, moreTitle = '', msg, band, grid = 'g3', span = '', fill = '', chips = {} }) => {
   affKeys[slug] = keys; Object.assign(affChips, chips);
+  const gridInner = keys.map((k, i) => offer(k, undefined, i === 0 ? span : '', chips[k] || '').replace('<article', `<article data-tags="${tagsOf(k, chips[k]).join('|')}"`)).join('');
+  const side = !top && keys.length > 4 ? sideGroups(keys.map(k => tagsOf(k, chips[k])), ['ap', 'sty', 'pop']) : '';
   const L = mkL(0), all = [...(top || []).flatMap(g => g.keys), ...keys];
   out[slug + '.html'] = layout({
     path: slug, depth: 0, title, desc, h1, kicker, lead, crumbs: [['Home', L('')], [h1, '']], cta: ctaFor(msg), current: slug, heroArt, photo, compact: true,
     schema: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, url: SITE + '/' + slug, description: desc, mainEntity: { '@type': 'ItemList', itemListElement: all.map((k, i) => ({ '@type': 'ListItem', position: i + 1, name: byKey[k].title })) } }],
-    bodyHtml: `<div class="wrap tight">${top ? `<div class="aps">${top.map(grp).join('')}</div>` : ''}${top && keys.length ? `<div class="sechead" style="margin-top:30px"><small>More options</small><h2>${esc(moreTitle)}</h2></div>` : ''}${keys.length ? `<div class="offers ${grid}">${keys.map((k, i) => offer(k, undefined, i === 0 ? span : '', chips[k] || '')).join('')}${fill ? fillCards(L, keys.length + (top ? 0 : 0)) : ''}</div>` : ''}</div>`,
+    bodyHtml: `<div class="wrap tight">${top ? `<div class="aps">${top.map(grp).join('')}</div>` : ''}${top && keys.length ? `<div class="sechead" style="margin-top:30px"><small>More options</small><h2>${esc(moreTitle)}</h2></div>` : ''}${keys.length ? shopWrap(side, `<div class="offers ${grid}">${gridInner}${fill ? fillCards(L, keys.length + (top ? 0 : 0)) : ''}</div>`) : ''}</div>`,
   });
 };
 affPage({ slug: 'airport-transfers', h1: 'Airport transfers in Saint Lucia', kicker: 'Book online · Both airports', title: 'Saint Lucia Airport Transfers: Hewanorra (UVF) and George F. L. Charles (SLU)',
@@ -424,16 +455,38 @@ affPage({ slug: 'boat-and-snorkel', h1: 'Boat tours and snorkelling', kicker: 'B
 /* all tours with filter */
 {
   const L = mkL(0);
-  const G = { airport: ['Airport transfers', affKeys['airport-transfers']], cruise: ['Cruise port tours', affKeys['cruise-port-tours']], island: ['Island tours', affKeys['island-tours']], boat: ['Boat and snorkel', affKeys['boat-and-snorkel']] };
+  const G = { airport: 'Airport transfers', cruise: 'Cruise port tours', island: 'Island tours', boat: 'Boat and snorkel' };
+  const SL = { airport: 'airport-transfers', cruise: 'cruise-port-tours', island: 'island-tours', boat: 'boat-and-snorkel' };
   const seen = new Set(), cards = [];
-  for (const [g, [, ks]] of Object.entries(G)) for (const k of ks) { if (seen.has(k)) continue; seen.add(k); cards.push([k, g]); }
-  const chipOf = k => affChips[k] || '';
-  const fl = Object.entries(G).map(([g, [n]]) => `<label><input type="checkbox" name="cat" value="${g}" checked> ${n}</label>`).join('');
+  for (const g of Object.keys(G)) for (const k of affKeys[SL[g]]) { if (seen.has(k)) continue; seen.add(k); cards.push([k, g]); }
+  const T = cards.map(([k, g]) => tagsOf(k, affChips[k], G[g]));
+  const side = sideGroups(T, ['type', 'ap', 'sty', 'pop']);
+  const grid = `<div class="offers g3" id="grid">${cards.map(([k, g], i) => offer(k, undefined, '', affChips[k] || '').replace('<article', `<article data-tags="${T[i].join('|')}"`)).join('')}<a class="offer fill fill-t" href="${L('contact')}"><div class="bd"><h3>Want a day planned around you?</h3><p>Tell us where you want to go and when.</p><span class="btn btn-ghost">Contact us →</span></div></a></div>`;
   out['all-tours.html'] = layout({
     path: 'all-tours', depth: 0, title: 'All Saint Lucia Tours and Transfers: Filter by Type and Airport', desc: 'Every airport transfer, cruise port tour, island tour and boat trip we recommend in Saint Lucia in one place. Filter by type or airport and view details.',
     h1: 'All tours and transfers', kicker: 'Book online · Filter and compare', lead: 'Pick a type, or search by name, and open any tour to see its details and price.', crumbs: [['Home', L('')], ['All tours', '']], cta: ctaFor(''), current: 'all-tours', heroArt: 'tours', photo: 'island', compact: true,
-    bodyHtml: `<div class="wrap tight"><div class="shop"><aside class="flt" aria-label="Filter tours"><h2>Filter</h2><input type="search" id="q" placeholder="Search tours" aria-label="Search tours"><fieldset><legend>Type</legend>${fl}</fieldset><fieldset><legend>Airport</legend><label><input type="checkbox" name="ap" value="UVF"> Hewanorra (UVF)</label><label><input type="checkbox" name="ap" value="SLU"> George F. L. Charles (SLU)</label></fieldset><button type="button" id="rs">Reset</button></aside><div><div class="shopbar"><span id="cnt"></span></div><div class="offers g3" id="grid">${cards.map(([k, g]) => offer(k, undefined, '', chipOf(k)).replace('<article', `<article data-g="${g}" data-a="${chipOf(k)}"`)).join('')}<a class="offer fill fill-t" href="${L('contact')}"><div class="bd"><h3>Want a day planned around you?</h3><p>Tell us where you want to go and when.</p><span class="btn btn-ghost">Contact us →</span></div></a></div><p class="noresult" id="nr">No tours match. Reset the filter to see all.</p></div></div></div>
-<script>(function(){var c=[].slice.call(document.querySelectorAll('#grid .offer:not(.fill)')),q=document.getElementById('q');function v(n){return [].slice.call(document.querySelectorAll('input[name='+n+']:checked')).map(function(e){return e.value})}function f(){var t=v('cat'),a=v('ap'),s=q.value.toLowerCase().trim(),n=0;c.forEach(function(e){var ok=t.indexOf(e.dataset.g)>-1&&(!a.length||a.indexOf(e.dataset.a)>-1)&&(!s||e.textContent.toLowerCase().indexOf(s)>-1);e.style.display=ok?'':'none';if(ok)n++});document.getElementById('cnt').textContent=n+' of '+c.length+' tours';document.getElementById('nr').style.display=n?'none':'block'}document.querySelectorAll('.flt input').forEach(function(e){e.addEventListener('input',f)});document.getElementById('rs').onclick=function(){q.value='';document.querySelectorAll('.flt input[type=checkbox]').forEach(function(e){e.checked=e.name==='cat'});f()};f()})();</script>`,
+    bodyHtml: `<div class="wrap tight">${shopWrap(side, grid)}</div>`,
+  });
+}
+
+/* where to stay */
+{
+  const L = mkL(0);
+  const T = HOTELS.map(h => ['area:' + h.area, ...h.tags.map(t => 'sty:' + t), ...h.links.map(l => 'book:' + l[0]), ...(h.hm ? ['hm:Honeymoon hotels'] : [])]);
+  const side = sideGroups(T, ['area', 'book', 'sty', 'hm']);
+  const cnt = a => HOTELS.filter(h => h.area === a).length;
+  const areaBtns = AREAS.map(([a, d]) => `<button type="button" data-area="${esc(a)}" aria-pressed="false"><b>${esc(a)}</b><span>${esc(d)}</span><em>${cnt(a)} hotels</em></button>`).join('');
+  const cards = HOTELS.map((h, i) => `<article class="hotel" data-tags="${esc(T[i].join('|'))}"><div class="hph"><small>${esc(h.area)}</small>${h.hm ? '<span class="hm">Honeymoon pick</span>' : ''}</div><div class="bd"><h3>${esc(h.name)}</h3><div class="tg">${h.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div><div class="bk">${h.links.map(([n, u]) => `<a class="btn btn-gold" href="${u}" target="_blank" rel="sponsored noopener">View on ${n} →</a>`).join('')}</div></div></article>`).join('');
+  const tabs = MAPS.map(([n], i) => `<button type="button" data-i="${i}" aria-pressed="${i === 0}">${n}</button>`).join('');
+  const body = `<div class="wrap tight"><div class="areas">${areaBtns}</div>
+<div class="shop"><aside class="flt" aria-label="Filter hotels"><h2>Filter</h2><input type="search" id="q" placeholder="Search hotels" aria-label="Search hotels">${side}<button type="button" id="rs">Clear all</button></aside><div><div class="shopbar"><span id="cnt"></span></div><div class="hotels" id="hotels">${cards}<a class="offer fill" href="${L('contact')}"><div class="bd"><h3>Not sure which area?</h3><p>Tell us your dates and what you like. We will suggest where to stay and plan your airport pickup.</p><span class="btn btn-ghost">Contact us →</span></div></a></div><p class="noresult" id="nr">No hotels match. Clear the filter to see all.</p></div></div>
+<div class="sechead" style="margin-top:40px"><small>Map</small><h2>Hotels on the map</h2></div><div class="mtabs" id="mt">${tabs}</div><div class="mapbox"><iframe id="mf" title="Hotels map" loading="lazy" src="https://www.stay22.com/embed/${MAPS[0][1]}"></iframe></div></div>
+${SHOPJS}<script>(function(){var m=${JSON.stringify(MAPS.map(x => x[1]))},mf=document.getElementById('mf');document.querySelectorAll('#mt button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#mt button').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');mf.src='https://www.stay22.com/embed/'+m[b.dataset.i]}});document.querySelectorAll('.areas button').forEach(function(b){b.onclick=function(){var on=b.getAttribute('aria-pressed')==='true';document.querySelectorAll('.areas button').forEach(function(x){x.setAttribute('aria-pressed','false')});document.querySelectorAll('.flt input[name=area]').forEach(function(i){i.checked=!on&&i.value===b.dataset.area});if(!on)b.setAttribute('aria-pressed','true');window.shopF();document.getElementById('hotels').scrollIntoView({behavior:'smooth',block:'start'})}})})();</script>`;
+  out['where-to-stay.html'] = layout({
+    path: 'where-to-stay', depth: 0, title: 'Where to Stay in Saint Lucia: Hotels and Resorts by Area', desc: 'Compare 23 hotels and resorts in Saint Lucia by area, style and booking site: Rodney Bay, Castries, Marigot Bay, Soufrière and Vieux Fort. Honeymoon picks and a hotel map.',
+    h1: 'Where to stay in Saint Lucia', kicker: 'Area guide · Hotels and resorts', lead: 'Pick an area, then filter by style. Staying near an airport saves transfer time, and we can pick you up from any of these hotels.', crumbs: [['Home', L('')], ['Where to stay', '']], cta: ctaFor(''), current: 'where-to-stay', heroArt: 'tours', photo: 'island', compact: true,
+    schema: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Where to stay in Saint Lucia', url: SITE + '/where-to-stay', mainEntity: { '@type': 'ItemList', itemListElement: HOTELS.map((h, i) => ({ '@type': 'ListItem', position: i + 1, name: h.name })) } }],
+    bodyHtml: body,
   });
 }
 
@@ -479,7 +532,7 @@ affPage({ slug: 'boat-and-snorkel', h1: 'Boat tours and snorkelling', kicker: 'B
 }
 
 /* sitemap + robots */
-const paths = ['', 'about', 'contact', 'tours', 'airport-transfers', 'cruise-port-tours', 'island-tours', 'boat-and-snorkel', 'all-tours', 'tours/' + tour.slug, ...dests.map(d => 'destinations/' + d.slug)];
+const paths = ['', 'about', 'contact', 'tours', 'airport-transfers', 'cruise-port-tours', 'island-tours', 'boat-and-snorkel', 'all-tours', 'where-to-stay', 'tours/' + tour.slug, ...dests.map(d => 'destinations/' + d.slug)];
 out['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map(p => `  <url><loc>${SITE}/${p}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>`).join('\n')}\n</urlset>\n`;
 out['robots.txt'] = `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`;
 
