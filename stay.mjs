@@ -29,13 +29,14 @@ const IMG = {
 export const AREAS = [
   [RB, 'Most of the beach resorts, restaurants and nightlife, and the closest base for Pigeon Island.', [0, 1]],
   [CA, 'The capital and cruise port, close to George F. L. Charles (SLU) airport.', [2]],
-  [MB, 'A sheltered bay and quiet west coast resorts with sunset views.', []],
+  [MB, 'A sheltered bay and quiet west coast resorts with sunset views.', [5]],
   [SO, 'The Pitons, the volcano and the most dramatic views on the island.', [3, 4]],
-  [VF, 'The south, closest to Hewanorra (UVF) airport.', []],
+  [VF, 'The south, closest to Hewanorra (UVF) airport.', [6]],
 ];
 export const MAPS = [
   ['Rodney Bay', '6ae4c80cf5ec46f8121619af'], ['Gros Islet', '6ae4c83ff5ec46f812161b2c'], ['Castries', '6ae4c710f5ec46f81216122f'],
   ['Soufrière', '6ae4c75af5ec46f81216146a'], ['Sugar Beach', '6ae4c79bf5ec46f812161690'],
+  ['Marigot Bay', '6b30ebec32ce246bbb2cb3be'], ['Vieux Fort', '6b30ec2c32ce246bbb2cb516'],
 ];
 // [name, area, [style tags], booking id, hotels.com id, trip id, honeymoon]
 export const HOTELS = [
